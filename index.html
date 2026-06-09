@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency Medicine &#8212; MRCPCH Quiz</title>
+<link rel="manifest" id="manifest-placeholder">
+<meta name="theme-color" content="#B91C1C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B91C1C;--red-dark:#7F1D1D;--red-light:#FEE2E2;--red-mid:#DC2626;--amber:#D97706;--amber-light:#FEF3C7;--green:#15803D;--green-light:#DCFCE7;--blue:#1E40AF;--blue-light:#DBEAFE;--n50:#FAFAFA;--n100:#F4F4F5;--n200:#E4E4E7;--n400:#A1A1AA;--n600:#52525B;--n700:#3F3F46;--n800:#27272A;--white:#FFFFFF;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;}
+body{font-family:'DM Sans',sans-serif;background:var(--n100);color:var(--n800);min-height:100vh;display:flex;flex-direction:column;}
+.header{background:linear-gradient(135deg,var(--red-dark) 0%,var(--red) 100%);color:white;padding:14px 16px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 3px 12px rgba(185,28,28,0.4);position:sticky;top:0;z-index:100;}
+.header-icon{width:36px;height:36px;background:rgba(255,255,255,0.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.header-title{flex:1;}
+.header-title h1{font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:400;line-height:1.2;}
+.subtitle{font-size:0.72rem;opacity:0.82;margin-top:1px;}
+.gear-btn{background:rgba(255,255,255,0.18);border:none;color:white;width:34px;height:34px;border-radius:8px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s;}
+.gear-btn:hover{background:rgba(255,255,255,0.28);}
+.progress-container{background:var(--white);padding:10px 16px 8px;border-bottom:1px solid var(--n200);}
+.progress-bar-bg{background:var(--n200);height:5px;border-radius:3px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--red-mid),var(--amber));border-radius:3px;transition:width 0.4s ease;}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:0.73rem;color:var(--n600);}
+.score-pills{display:flex;gap:8px;}
+.pill{padding:2px 8px;border-radius:10px;font-size:0.71rem;font-weight:600;}
+.pill-correct{background:var(--green-light);color:var(--green);}
+.pill-wrong{background:var(--red-light);color:var(--red);}
+.filter-bar{background:var(--white);padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--n200);}
+.filter-bar::-webkit-scrollbar{display:none;}
+.filter-btn{padding:5px 12px;border-radius:16px;border:1.5px solid var(--n200);background:var(--white);color:var(--n700);font-size:0.73rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+.filter-btn.active{background:var(--red);border-color:var(--red);color:white;}
+.filter-btn:hover:not(.active){border-color:var(--red);color:var(--red);}
+.main{flex:1;padding:14px 14px 100px;}
+.home-hero{background:linear-gradient(145deg,var(--red-dark) 0%,var(--red) 55%,#E05252 100%);border-radius:20px;padding:28px 20px 24px;color:white;text-align:center;margin-bottom:16px;position:relative;overflow:hidden;}
+.home-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.07);}
+.home-hero::after{content:'';position:absolute;bottom:-60px;left:-30px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 14px;font-size:0.72rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:14px;}
+.hero-icon{font-size:52px;margin-bottom:10px;line-height:1;}
+.home-hero h2{font-family:'DM Serif Display',serif;font-size:1.75rem;font-weight:400;margin-bottom:6px;position:relative;z-index:1;}
+.home-hero p{font-size:0.875rem;opacity:0.88;line-height:1.5;margin-bottom:20px;position:relative;z-index:1;}
+.hero-stats{display:flex;gap:8px;justify-content:center;margin-bottom:22px;position:relative;z-index:1;}
+.hero-stat{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:8px 14px;text-align:center;min-width:70px;}
+.hero-stat-n{font-size:1.4rem;font-weight:700;line-height:1;}
+.hero-stat-l{font-size:0.68rem;opacity:0.82;margin-top:2px;}
+.start-btn{width:100%;padding:15px;background:white;color:var(--red-dark);border:none;border-radius:14px;font-family:'DM Serif Display',serif;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.15s;box-shadow:0 4px 16px rgba(0,0,0,0.15);position:relative;z-index:1;}
+.start-btn:hover{opacity:0.93;}
+.section-label{font-size:0.78rem;font-weight:700;color:var(--n600);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;padding-left:2px;}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.topic-card{background:var(--white);border-radius:14px;padding:14px 12px;cursor:pointer;transition:all 0.15s;border:2px solid transparent;box-shadow:0 1px 4px rgba(0,0,0,0.07);display:flex;flex-direction:column;gap:4px;}
+.topic-card:hover{border-color:var(--red);transform:translateY(-1px);box-shadow:0 4px 12px rgba(185,28,28,0.15);}
+.topic-card-icon{font-size:22px;margin-bottom:2px;}
+.topic-card-name{font-size:0.78rem;font-weight:600;color:var(--n800);line-height:1.3;}
+.topic-card-count{font-size:0.68rem;color:var(--n400);}
+.topic-card-domain{display:inline-flex;gap:4px;margin-top:2px;}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.dot-fop{background:var(--blue);}
+.dot-tas{background:var(--amber);}
+.domain-row{display:flex;gap:8px;margin-bottom:16px;}
+.domain-btn{flex:1;background:var(--white);border:2px solid var(--n200);border-radius:14px;padding:14px 10px;cursor:pointer;text-align:center;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+.domain-btn-icon{font-size:24px;margin-bottom:4px;}
+.domain-btn-label{font-size:0.8rem;font-weight:700;color:var(--n800);}
+.domain-btn-sub{font-size:0.68rem;color:var(--n400);margin-top:2px;}
+.domain-btn.fop{border-color:var(--blue-light);}
+.domain-btn.fop:hover{border-color:var(--blue);background:var(--blue-light);}
+.domain-btn.tas{border-color:var(--amber-light);}
+.domain-btn.tas:hover{border-color:var(--amber);background:var(--amber-light);}
+.q-card{background:var(--white);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,0.10);position:relative;overflow:hidden;}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--amber));}
+.q-meta{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center;}
+.badge{padding:3px 9px;border-radius:8px;font-size:0.68rem;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;}
+.badge-fop{background:var(--blue-light);color:var(--blue);}
+.badge-tas{background:var(--amber-light);color:var(--amber);}
+.badge-topic{background:var(--n100);color:var(--n600);font-weight:500;text-transform:none;font-size:0.71rem;}
+.q-number{font-size:0.72rem;color:var(--n400);margin-left:auto;}
+.q-text{font-size:0.935rem;line-height:1.52;font-weight:500;color:var(--n800);margin-bottom:14px;}
+.options{display:flex;flex-direction:column;gap:8px;}
+.option-btn{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border:2px solid var(--n200);border-radius:12px;background:var(--n50);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.875rem;line-height:1.4;color:var(--n800);text-align:left;transition:all 0.15s;width:100%;}
+.option-btn:hover:not(:disabled){border-color:var(--red);background:var(--red-light);}
+.option-btn:disabled{cursor:default;}
+.option-letter{min-width:22px;height:22px;border-radius:6px;background:var(--n200);color:var(--n600);font-size:0.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.option-btn.correct{border-color:var(--green);background:var(--green-light);}
+.option-btn.correct .option-letter{background:var(--green);color:white;}
+.option-btn.wrong{border-color:var(--red);background:var(--red-light);}
+.option-btn.wrong .option-letter{background:var(--red);color:white;}
+.explanation{margin-top:14px;background:var(--n50);border:1.5px solid var(--n200);border-radius:12px;padding:14px;font-size:0.845rem;line-height:1.65;color:var(--n700);}
+.ex-line{margin-bottom:7px;}
+.ex-line:last-child{margin-bottom:0;}
+.ai-btn{margin-top:10px;width:100%;padding:10px;background:linear-gradient(135deg,#2563EB,#4F46E5);color:white;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.84rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:opacity 0.15s;}
+.ai-btn:hover{opacity:0.92;}
+.ai-btn:disabled{opacity:0.6;cursor:default;}
+.ai-response{margin-top:10px;background:linear-gradient(135deg,#EFF6FF,#EDE9FE);border:1.5px solid #BFDBFE;border-radius:12px;padding:14px;font-size:0.845rem;line-height:1.65;color:#1E3A5F;white-space:pre-wrap;}
+.next-btn{margin-top:14px;width:100%;padding:13px;background:linear-gradient(135deg,var(--red-dark),var(--red));color:white;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.15s;box-shadow:0 4px 14px rgba(185,28,28,0.3);}
+.next-btn:hover{opacity:0.93;}
+.back-btn{display:flex;align-items:center;gap:6px;background:none;border:none;color:var(--n600);font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:500;cursor:pointer;padding:0;margin-bottom:14px;}
+.back-btn:hover{color:var(--red);}
+.finish-card{background:var(--white);border-radius:20px;padding:28px 20px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,0.12);margin-top:20px;}
+.finish-icon{font-size:48px;margin-bottom:12px;}
+.finish-card h2{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--n800);margin-bottom:6px;}
+.score-big{font-size:3rem;font-weight:700;color:var(--red);line-height:1;margin:10px 0;}
+.score-sub{font-size:0.875rem;color:var(--n600);margin-bottom:20px;}
+.stat-row{display:flex;gap:10px;justify-content:center;margin-bottom:20px;}
+.stat-box{flex:1;max-width:100px;padding:10px 8px;border-radius:12px;text-align:center;}
+.stat-box.green{background:var(--green-light);}
+.stat-box.red{background:var(--red-light);}
+.stat-box.blue{background:var(--blue-light);}
+.stat-n{font-size:1.5rem;font-weight:700;}
+.stat-box.green .stat-n{color:var(--green);}
+.stat-box.red .stat-n{color:var(--red);}
+.stat-box.blue .stat-n{color:var(--blue);}
+.stat-label{font-size:0.72rem;color:var(--n600);}
+.finish-actions{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.restart-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--red-dark),var(--red));color:white;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(185,28,28,0.3);}
+.home-btn{width:100%;padding:13px;background:var(--n100);color:var(--n700);border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;}
+.topic-breakdown{margin-top:16px;text-align:left;}
+.topic-breakdown h3{font-size:0.85rem;font-weight:600;color:var(--n700);margin-bottom:10px;text-align:center;}
+.topic-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.topic-name{font-size:0.72rem;color:var(--n600);min-width:130px;flex-shrink:0;}
+.topic-bar-bg{flex:1;height:6px;background:var(--n200);border-radius:3px;overflow:hidden;}
+.topic-bar-fill{height:100%;border-radius:3px;transition:width 0.5s ease;}
+.topic-count{font-size:0.71rem;color:var(--n400);min-width:30px;text-align:right;}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:flex;align-items:flex-end;z-index:200;}
+.modal{background:var(--white);border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:480px;margin:0 auto;}
+.modal h2{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:14px;color:var(--n800);}
+.modal-label{font-size:0.8rem;font-weight:600;color:var(--n600);margin-bottom:5px;margin-top:12px;}
+.modal-input{width:100%;padding:10px 12px;border:2px solid var(--n200);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.875rem;color:var(--n800);outline:none;transition:border-color 0.15s;}
+.modal-input:focus{border-color:var(--red);}
+.modal-actions{display:flex;gap:8px;margin-top:16px;}
+.btn-save{flex:1;padding:11px;background:var(--red);color:white;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.875rem;cursor:pointer;}
+.btn-cancel{flex:1;padding:11px;background:var(--n100);color:var(--n700);border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.875rem;cursor:pointer;}
+.model-info{font-size:0.72rem;color:var(--n400);margin-top:6px;}
+.loading-dots{display:inline-flex;gap:4px;}
+.loading-dots span{width:6px;height:6px;border-radius:50%;background:currentColor;animation:bounce 1.2s infinite;}
+.loading-dots span:nth-child(2){animation-delay:0.2s;}
+.loading-dots span:nth-child(3){animation-delay:0.4s;}
+@keyframes bounce{0%,80%,100%{opacity:0.3;transform:scale(0.8);}40%{opacity:1;transform:scale(1);}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-icon">&#x1F6A8;</div>
+  <div class="header-title">
+    <h1>Emergency Medicine</h1>
+    <div class="subtitle" id="header-subtitle">MRCPCH FOP &#183; TAS &#183; 65 Questions</div>
+  </div>
+  <button class="gear-btn" onclick="openSettings()" title="AI Tutor Settings">&#9881;&#65039;</button>
+</div>
+<div id="progress-container" class="progress-container" style="display:none">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-bar" style="width:0%"></div></div>
+  <div class="progress-meta">
+    <span id="progress-text">Question 0 of 65</span>
+    <div class="score-pills">
+      <span class="pill pill-correct" id="score-correct">&#10003; 0</span>
+      <span class="pill pill-wrong" id="score-wrong">&#10007; 0</span>
+    </div>
+  </div>
+</div>
+<div id="filter-bar" class="filter-bar" style="display:none">
+  <button class="filter-btn active" id="fb0" onclick="setFilterByIndex(0)">All (65)</button>
+  <button class="filter-btn" id="fb1" onclick="setFilterByIndex(1)">FOP Only</button>
+  <button class="filter-btn" id="fb2" onclick="setFilterByIndex(2)">TAS Only</button>
+  <button class="filter-btn" id="fb3" onclick="setFilterByIndex(3)">Cardiac Arrest</button>
+  <button class="filter-btn" id="fb4" onclick="setFilterByIndex(4)">DKA</button>
+  <button class="filter-btn" id="fb5" onclick="setFilterByIndex(5)">Anaphylaxis</button>
+  <button class="filter-btn" id="fb6" onclick="setFilterByIndex(6)">Sepsis</button>
+  <button class="filter-btn" id="fb7" onclick="setFilterByIndex(7)">Croup</button>
+  <button class="filter-btn" id="fb8" onclick="setFilterByIndex(8)">Status Epilepticus</button>
+  <button class="filter-btn" id="fb9" onclick="setFilterByIndex(9)">Shock</button>
+  <button class="filter-btn" id="fb10" onclick="setFilterByIndex(10)">Burns</button>
+  <button class="filter-btn" id="fb11" onclick="setFilterByIndex(11)">Head Injury</button>
+  <button class="filter-btn" id="fb12" onclick="setFilterByIndex(12)">Bronchiolitis</button>
+  <button class="filter-btn" id="fb13" onclick="setFilterByIndex(13)">Intussusception</button>
+  <button class="filter-btn" id="fb14" onclick="setFilterByIndex(14)">Poisoning</button>
+  <button class="filter-btn" id="fb15" onclick="setFilterByIndex(15)">Neonatal Resus</button>
+  <button class="filter-btn" id="fb16" onclick="setFilterByIndex(16)">Hypoglycaemia</button>
+  <button class="filter-btn" id="fb17" onclick="setFilterByIndex(17)">Drowning</button>
+  <button class="filter-btn" id="fb18" onclick="setFilterByIndex(18)">SVT</button>
+  <button class="filter-btn" id="fb19" onclick="setFilterByIndex(19)">Dehydration</button>
+  <button class="filter-btn" id="fb20" onclick="setFilterByIndex(20)">Consent</button>
+  <button class="filter-btn" id="fb21" onclick="setFilterByIndex(21)">Acute Abdomen</button>
+  <button class="filter-btn" id="fb22" onclick="setFilterByIndex(22)">Near-Miss</button>
+  <button class="filter-btn" id="fb23" onclick="setFilterByIndex(23)">Seizure</button>
+</div>
+<div class="main" id="main-content"></div>
+<div class="modal-overlay" id="settings-modal" style="display:none" onclick="if(event.target===this)closeSettings()">
+  <div class="modal">
+    <h2>&#9881;&#65039; AI Tutor Settings</h2>
+    <div class="modal-label">Gemini API Key</div>
+    <input type="password" class="modal-input" id="api-key-input" placeholder="Paste your Gemini API key here">
+    <div class="modal-label">Model (leave blank to auto-detect)</div>
+    <input type="text" class="modal-input" id="model-input" placeholder="e.g. gemini-2.5-flash">
+    <div class="model-info" id="model-info">Model will be auto-detected when you save.</div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeSettings()">Cancel</button>
+      <button class="btn-save" onclick="saveSettings()">Save &amp; Detect</button>
+    </div>
+  </div>
+</div>
+<script>
+const ALL_QUESTIONS=[{"id":1,"domain":"FOP","topic":"Cardiac Arrest \u0026 Resuscitation","question":"A 3-year-old child is found unresponsive and not breathing normally. You are a healthcare professional. What is the correct ratio of chest compressions to rescue breaths?","options":["30:2","15:2","3:1","5:1"],"answer":1,"explanation":"\u2705 WHY CORRECT: Healthcare professionals use 15:2 for children (1 year to puberty) and infants. The ratio changes to 30:2 after puberty or for lay rescuers.\n\u274c WHY WRONG: 30:2 is for adults or lay person/single rescuer CPR. 3:1 is not a standard paediatric ratio. 5:1 is outdated.\n\u26a1 EXAM RULE: HCP performing 2-rescuer CPR \u2192 15:2. Lay rescuer or post-pubertal \u2192 30:2.\n\ud83d\udcd0 FORMULA: Rate = 100\u2013120 compressions/min; depth = \u22651/3 AP diameter of chest."},{"id":2,"domain":"TAS","topic":"Cardiac Arrest \u0026 Resuscitation","question":"During paediatric CPR, you achieve ventricular fibrillation on the monitor. What is the correct energy for the first defibrillation shock?","options":["1 J/kg","2 J/kg","4 J/kg","200 J"],"answer":2,"explanation":"\u2705 WHY CORRECT: Both first and subsequent shocks in paediatric VF/pVT use 4 J/kg (APLS guidelines). This is a change from older protocols.\n\u274c WHY WRONG: 1 J/kg and 2 J/kg are older/outdated recommendations. 200 J is a fixed adult dose not used in children.\n\u26a1 EXAM RULE: Paediatric defibrillation: ALL shocks = 4 J/kg. Synchronized cardioversion for SVT: 1 J/kg then 2 J/kg.\n\ud83d\udcd0 FORMULA: Energy = 4 J/kg for all defibrillation attempts."},{"id":3,"domain":"FOP","topic":"Cardiac Arrest \u0026 Resuscitation","question":"In paediatric ALS, adrenaline is given for non-shockable rhythms (asystole/PEA). When should the first dose be given?","options":["Immediately at the start of CPR","As soon as IV/IO access is obtained","After 3 cycles of CPR","After the third shock"],"answer":1,"explanation":"\u2705 WHY CORRECT: For non-shockable rhythms (asystole, PEA), adrenaline 0.1 ml/kg of 1:10,000 is given as soon as IV/IO access is obtained, then every alternate 2-minute cycle.\n\u274c WHY WRONG: Adrenaline should not delay CPR. 'After 3 cycles' or 'after 3rd shock' describes the shockable rhythm protocol.\n\u26a1 EXAM RULE: Non-shockable: adrenaline at first IV/IO access, then every alternate cycle. Shockable: adrenaline after 3rd shock, then every alternate cycle.\n\ud83d\udcd0 FORMULA: Adrenaline dose = 0.1 ml/kg of 1:10,000 (= 10 mcg/kg)."},{"id":4,"domain":"FOP","topic":"Cardiac Arrest \u0026 Resuscitation","question":"For in-hospital cardiac arrest, which rhythm is MOST COMMON in neonates and young children?","options":["Ventricular fibrillation","Ventricular tachycardia","Asystole/PEA","Atrial fibrillation"],"answer":2,"explanation":"\u2705 WHY CORRECT: Asystole (and PEA) is the most common arrest rhythm in neonates and children. It is usually secondary to hypoxia and acidosis from respiratory failure, preceded by bradycardia.\n\u274c WHY WRONG: VF/pVT occurs with hypothermia, electrocution, cardiac disease, TCA poisoning, or hyperkalaemia \u2014 uncommon.\n\u26a1 EXAM RULE: Children have respiratory arrests \u2192 hypoxia \u2192 bradycardia \u2192 asystole. This differs from adults where cardiac causes (VF) predominate.\n\ud83d\udcd0 FORMULA: Paediatric arrest = respiratory cause first \u2192 focus on oxygenation."},{"id":5,"domain":"FOP","topic":"Cardiac Arrest \u0026 Resuscitation","question":"A newborn is flat and cyanosed with HR 50 bpm after adequate ventilation. What is the NEXT step in neonatal resuscitation?","options":["Start chest compressions at 3:1 ratio","Give IV adrenaline immediately","Increase oxygen flow only","Wait and reassess in 30 seconds"],"answer":0,"explanation":"\u2705 WHY CORRECT: In neonatal resuscitation, if HR \u003c60 despite adequate ventilation/oxygenation, start chest compressions at ratio 3:1 (90 compressions + 30 breaths per minute).\n\u274c WHY WRONG: IV adrenaline is only given if no response after CPR + ventilation. Oxygen alone will not correct HR in a pulseless/bradycardic neonate.\n\u26a1 EXAM RULE: Neonatal ratio = 3:1 (not 15:2). First action = dry, stimulate, position airway, 5 inflation breaths. If HR \u003c60 after ventilation \u2192 compressions.\n\ud83d\udcd0 FORMULA: Neonatal CPR = 90+30 per min = 3:1 ratio."},{"id":6,"domain":"TAS","topic":"Cardiac Arrest \u0026 Resuscitation","question":"In paediatric ALS for shockable rhythms, amiodarone is given after which shock?","options":["1st shock","2nd shock","3rd shock","5th shock"],"answer":2,"explanation":"\u2705 WHY CORRECT: Amiodarone 5 mg/kg IV is given after the 3rd shock (along with adrenaline), and then repeated after the 5th shock if VF/pVT persists.\n\u274c WHY WRONG: Amiodarone is not given before the 3rd shock.\n\u26a1 EXAM RULE: Shock 1 \u2192 CPR \u2192 Shock 2 \u2192 CPR \u2192 Shock 3 \u2192 Adrenaline + Amiodarone \u2192 CPR \u2192 Shock 4 \u2192 CPR \u2192 Shock 5 \u2192 Amiodarone repeat.\n\ud83d\udcd0 FORMULA: Amiodarone = 5 mg/kg IV after 3rd shock; repeat after 5th shock."},{"id":7,"domain":"FOP","topic":"DKA","question":"A 14-year-old with DKA has HR 120, CRT 2 seconds, pH 7.18. She is NOT shocked. What is the most appropriate maintenance fluid?","options":["5% dextrose + 0.45% NaCl","0.9% NaCl + 20 mmol/L KCl per 500mL","Hartmann's solution","0.45% NaCl alone"],"answer":1,"explanation":"\u2705 WHY CORRECT: BPG DKA protocol: maintenance fluid is 0.9% NaCl with 20 mmol KCl per 500 mL bag (once urine output confirmed and K+ normal). Deficit corrected over 48 hours.\n\u274c WHY WRONG: 5% dextrose is only added when blood glucose falls below 14 mmol/L. Hartmann's is not standard in DKA. 0.45% saline increases cerebral oedema risk.\n\u26a1 EXAM RULE: DKA fluid = 0.9% NaCl with KCl. Never hypotonic saline. Add dextrose when BG \u003c14 mmol/L.\n\ud83d\udcd0 FORMULA: pH 7.1\u20137.29 = 5% dehydration; pH \u003c7.1 = 10% dehydration; correct over 48h."},{"id":8,"domain":"FOP","topic":"DKA","question":"A child with known DKA on IV fluids develops sudden headache, slowing heart rate, and reduced conscious level. What is the MOST LIKELY complication and immediate treatment?","options":["Hypoglycaemia \u2014 give IV dextrose bolus","Cerebral oedema \u2014 give hypertonic saline or mannitol","Sepsis \u2014 give IV antibiotics","Hypokalaemia \u2014 give IV potassium"],"answer":1,"explanation":"\u2705 WHY CORRECT: Cerebral oedema is the most dangerous complication of DKA management. Warning signs: headache, irritability, slowing heart rate, reduced conscious level, papilloedema. Treatment: IV 2.7% NaCl 2.5\u20135 mL/kg OR mannitol 20% 0.25\u20130.5 g/kg; restrict fluids by 50%; call PICU.\n\u274c WHY WRONG: Hypoglycaemia causes confusion but not bradycardia/raised ICP signs.\n\u26a1 EXAM RULE: Slowing HR + headache + confusion during DKA = cerebral oedema until proven otherwise. Act immediately.\n\ud83d\udcd0 FORMULA: Mannitol 20%: 0.25\u20130.5 g/kg over 10\u201315 min. Hypertonic saline 2.7% 2.5\u20135 mL/kg."},{"id":9,"domain":"TAS","topic":"DKA","question":"In DKA, what is the PRIMARY mechanism causing total body potassium depletion?","options":["Reduced dietary intake of potassium","Insulin deficiency causing intracellular shift of K+","Insulin therapy causing K+ shift into cells","Urinary loss of K+ due to osmotic diuresis + vomiting"],"answer":3,"explanation":"\u2705 WHY CORRECT: Total body potassium is depleted in DKA primarily through urinary losses (osmotic diuresis + ketonuria + vomiting). However, serum K+ may appear normal or high initially because acidosis causes K+ to shift OUT of cells. Once insulin is started, K+ shifts back INTO cells, causing serum hypokalaemia.\n\u274c WHY WRONG: Insulin deficiency causes K+ to shift OUT of cells (causing apparent normo/hyperkalaemia initially, not depletion). Insulin THERAPY drives K+ into cells \u2014 this reveals the underlying depletion.\n\u26a1 EXAM RULE: Total body K+ depleted (osmotic diuresis). Serum K+ normal/high initially (acidosis). K+ falls when insulin started \u2192 must add KCl to fluids.\n\ud83d\udcd0 FORMULA: Add 20 mmol KCl per 500 mL once urine output confirmed and K+ \u003c5.5 mmol/L."},{"id":10,"domain":"TAS","topic":"DKA","question":"What is the main metabolic change responsible for ketone production in DKA?","options":["Excess insulin causing gluconeogenesis","Insulin deficiency causing lipolysis and fatty acid oxidation","Increased renal glucose reabsorption","Hyperosmolar state causing cell shrinkage"],"answer":1,"explanation":"\u2705 WHY CORRECT: Insulin deficiency \u2192 lipolysis activated \u2192 free fatty acids released \u2192 beta-oxidation in liver \u2192 acetyl-CoA exceeds TCA cycle capacity \u2192 ketone bodies formed (acetoacetate, beta-hydroxybutyrate, acetone).\n\u274c WHY WRONG: Excess insulin would inhibit lipolysis. Renal glucose reabsorption doesn't cause ketosis. Hyperosmolarity is a consequence.\n\u26a1 EXAM RULE: DKA = insulin deficiency \u2192 (1) glucose can't enter cells \u2192 hyperglycaemia; (2) lipolysis \u2192 ketosis; (3) increased gluconeogenesis \u2192 worsens hyperglycaemia.\n\ud83d\udcd0 FORMULA: DKA diagnostic triad = BG \u003e11 mmol/L + pH \u003c7.3 + blood ketones \u003e3 mmol/L."},{"id":11,"domain":"FOP","topic":"DKA","question":"A child with DKA is in shock (reduced peripheral pulse, reduced conscious level). What is the correct immediate management of the shock?","options":["Give 10 mL/kg fluid bolus over 60 minutes","Give 20 mL/kg 0.9% NaCl bolus \u2014 do NOT subtract from total fluid requirement","Start insulin infusion immediately before fluids","Give 5% dextrose 10 mL/kg bolus"],"answer":1,"explanation":"\u2705 WHY CORRECT: In shocked DKA: give 0.9% NaCl 20 mL/kg bolus. Critically: this resuscitation volume is NOT subtracted from the calculated fluid deficit \u2014 it is given in addition. Insulin is NOT started until 1\u20132 hours after IV fluids commence.\n\u274c WHY WRONG: Fluid must be given urgently, not over 60 minutes. Insulin before fluids risks hypoglycaemia and worsens K+ imbalance. Dextrose is contraindicated in shocked DKA.\n\u26a1 EXAM RULE: Shocked DKA: 20 mL/kg 0.9% NaCl \u2192 do NOT subtract from deficit \u2192 calculate 48h fluid plan separately.\n\ud83d\udcd0 FORMULA: Resus bolus = 20 mL/kg (not deducted from deficit). Insulin starts 1\u20132h after IV fluids."},{"id":12,"domain":"TAS","topic":"DKA","question":"In DKA, what leads to a decrease in serum bicarbonate (HCO\u2083\u207b)?","options":["Excess renal bicarbonate loss","Ketoacids consuming bicarbonate in buffering reaction","Hyperventilation causing CO\u2082 loss","Aldosterone excess causing H\u207a secretion"],"answer":1,"explanation":"\u2705 WHY CORRECT: Ketone bodies (acetoacetate, beta-hydroxybutyrate) are strong acids. They react with bicarbonate: H\u207a + HCO\u2083\u207b \u2192 H\u2082O + CO\u2082. This consumes bicarbonate, reducing serum HCO\u2083\u207b and causing the anion gap metabolic acidosis.\n\u274c WHY WRONG: Renal bicarbonate loss causes non-anion-gap acidosis (hyperchloraemic). Hyperventilation is compensatory. Aldosterone excess causes alkalosis.\n\u26a1 EXAM RULE: DKA = HIGH anion gap metabolic acidosis. Kussmaul breathing is COMPENSATION (blowing off CO\u2082 to reduce acidosis).\n\ud83d\udcd0 FORMULA: Anion gap = Na\u207a \u2212 (Cl\u207b + HCO\u2083\u207b). Normal = 8\u201312. Elevated in DKA."},{"id":13,"domain":"FOP","topic":"Anaphylaxis","question":"A 7-year-old (25 kg) child develops stridor, wheeze, and urticaria after eating at a party. What is the FIRST-LINE immediate treatment?","options":["IV hydrocortisone 100 mg","Oral antihistamine immediately","IM adrenaline 150 mcg into the mid-outer thigh","IM adrenaline 500 mcg into the mid-outer thigh"],"answer":3,"explanation":"\u2705 WHY CORRECT: Anaphylaxis first-line = IM adrenaline. BPG: weight \u226525 kg \u2192 500 mcg (0.5 mL of 1:1000) IM. Dose 10 mcg/kg alternatively.\n\u274c WHY WRONG: Hydrocortisone is second-line and must not delay adrenaline. Antihistamines do not treat life-threatening anaphylaxis. 150 mcg is for \u003c25 kg.\n\u26a1 EXAM RULE: Anaphylaxis = IM adrenaline FIRST, ALWAYS. Give in mid-outer thigh. Hydrocortisone and antihistamine are adjuncts.\n\ud83d\udcd0 FORMULA: Adrenaline IM = 10 mcg/kg = 0.01 mL/kg of 1:1000 (max 0.5 mL). Auto-injector: \u003c25 kg \u2192 150 mcg; \u226525 kg \u2192 500 mcg."},{"id":14,"domain":"TAS","topic":"Anaphylaxis","question":"A child with anaphylaxis is hypotensive. Which receptor does adrenaline act on to restore blood pressure?","options":["Beta-1 adrenoceptor (cardiac)","Beta-2 adrenoceptor (bronchial)","Alpha-1 adrenoceptor (peripheral vasoconstriction)","Muscarinic receptor"],"answer":2,"explanation":"\u2705 WHY CORRECT: The vasoconstriction that restores blood pressure in anaphylaxis is mediated by alpha-1 adrenoceptor stimulation \u2192 peripheral vasoconstriction \u2192 increased SVR \u2192 increased BP.\n\u274c WHY WRONG: Beta-1 effects increase HR and contractility. Beta-2 causes bronchodilation and peripheral vasodilation. Muscarinic receptors are cholinergic.\n\u26a1 EXAM RULE: Adrenaline in anaphylaxis: Alpha-1 \u2192 vasoconstriction (BP). Beta-1 \u2192 HR \u0026 contractility. Beta-2 \u2192 bronchodilation. This is the most common TAS question on anaphylaxis.\n\ud83d\udcd0 FORMULA: Adrenaline IV infusion for refractory anaphylaxis: start 0.1\u20131 mcg/kg/min and titrate."},{"id":15,"domain":"FOP","topic":"Anaphylaxis","question":"A child presents with urticaria, periorbital swelling, and itching after eating \u2014 but NO respiratory or cardiovascular symptoms. What is the correct management?","options":["Administer IM adrenaline immediately","Give IV hydrocortisone only","Give oral antihistamine \u2014 this is allergy, not anaphylaxis","Call anaesthetics for airway protection"],"answer":2,"explanation":"\u2705 WHY CORRECT: This presentation (skin features only, no ABC compromise) represents allergic reaction, NOT anaphylaxis. Management = oral antihistamine and observation.\n\u274c WHY WRONG: Adrenaline is not indicated for skin-only allergic reactions. BPG explicitly states: do not give adrenaline for widespread facial/peripheral oedema and rash in absence of systemic symptoms.\n\u26a1 EXAM RULE: Allergy vs Anaphylaxis: Skin only = allergy (antihistamine). Airway/Breathing/Circulation involved = anaphylaxis (IM adrenaline).\n\ud83d\udcd0 FORMULA: Anaphylaxis diagnosis requires respiratory compromise OR reduced BP/end-organ dysfunction, often with skin/mucosal involvement."},{"id":16,"domain":"TAS","topic":"Anaphylaxis","question":"Which cell type is primarily responsible for releasing histamine in IgE-mediated anaphylaxis?","options":["Neutrophils","B lymphocytes","Mast cells","Natural killer cells"],"answer":2,"explanation":"\u2705 WHY CORRECT: In IgE-mediated (Type I) hypersensitivity: antigen cross-links IgE bound to Fc\u03b5RI receptors on mast cells \u2192 mast cell degranulation \u2192 releases histamine, tryptase, prostaglandins, leukotrienes \u2192 vasodilation, bronchospasm, increased vascular permeability.\n\u274c WHY WRONG: Neutrophils are key in bacterial infection. B lymphocytes produce antibodies. NK cells kill virus-infected cells.\n\u26a1 EXAM RULE: Anaphylaxis = IgE + mast cells + basophils \u2192 histamine + tryptase. Serum tryptase confirms anaphylaxis (peaks 1\u20132h after reaction).\n\ud83d\udcd0 FORMULA: Type I hypersensitivity: antigen \u2192 IgE on mast cells \u2192 degranulation \u2192 histamine."},{"id":17,"domain":"FOP","topic":"Sepsis \u0026 Meningitis","question":"A 2-year-old presents with high fever, non-blanching petechial rash, and looks unwell. What is the MOST LIKELY diagnosis and immediate management?","options":["Viral exanthem \u2014 reassure and send home","ITP \u2014 check FBC urgently","Meningococcal septicaemia \u2014 IV ceftriaxone + fluid resuscitation immediately","HSP \u2014 check urine and refer to rheumatology"],"answer":2,"explanation":"\u2705 WHY CORRECT: Non-blanching rash + fever + unwell child = meningococcal septicaemia until proven otherwise. Immediate treatment: IV/IM benzylpenicillin (if no allergy) or ceftriaxone + 0.9% NaCl 20 mL/kg fluid bolus. Do NOT delay antibiotics for LP.\n\u274c WHY WRONG: A non-blanching rash is never 'just viral' until meningococcal disease is excluded. ITP causes petechiae but child is typically well. HSP typically has palpable purpura on legs/buttocks.\n\u26a1 EXAM RULE: Non-blanching rash = meningococcal emergency. IV antibiotics within 1 hour (Sepsis 6). Steroids (dexamethasone) given for bacterial meningitis \u2014 reduces hearing loss.\n\ud83d\udcd0 FORMULA: Sepsis 6: O\u2082 + blood cultures + IV antibiotics + fluids + glucose + lactate (within 1 hour)."},{"id":18,"domain":"FOP","topic":"Sepsis \u0026 Meningitis","question":"A contact of a confirmed meningococcal meningitis case (15-year-old sister) requires chemoprophylaxis. Which antibiotic is used?","options":["Amoxicillin oral for 5 days","IV ceftriaxone single dose","Ciprofloxacin oral single dose","Co-amoxiclav oral for 5 days"],"answer":2,"explanation":"\u2705 WHY CORRECT: Ciprofloxacin is the first-line chemoprophylaxis for household contacts of meningococcal disease (single oral dose). Alternative: rifampicin for 2 days. For pregnant women: ceftriaxone IM single dose.\n\u274c WHY WRONG: Amoxicillin does not cover Neisseria meningitidis prophylaxis. IV ceftriaxone is treatment not prophylaxis (except pregnancy). Co-amoxiclav has no role.\n\u26a1 EXAM RULE: Meningococcal prophylaxis: Ciprofloxacin (single dose) or Rifampicin (2 days). Offer to household/kissing contacts only.\n\ud83d\udcd0 FORMULA: Ciprofloxacin prophylaxis: adults 500 mg; children \u003e12 yr 500 mg; \u003c12 yr 125\u2013250 mg (single dose)."},{"id":19,"domain":"TAS","topic":"Sepsis \u0026 Meningitis","question":"In bacterial meningitis, dexamethasone is given. What is the PRIMARY benefit?","options":["Reduces blood-brain barrier breakdown","Prevents cerebral oedema by inhibiting COX enzymes","Reduces hearing loss by decreasing inflammatory cytokines in cochlea","Treats the underlying bacterial infection"],"answer":2,"explanation":"\u2705 WHY CORRECT: Dexamethasone reduces inflammatory cytokine cascade in the subarachnoid space. Evidence shows it reduces the risk of sensorineural hearing loss (most common serious complication, especially from H. influenzae and S. pneumoniae).\n\u274c WHY WRONG: Dexamethasone is not an antibiotic. It doesn't primarily work via COX inhibition.\n\u26a1 EXAM RULE: Dexamethasone in meningitis \u2192 given 15 min BEFORE or WITH first antibiotic dose. Benefit greatest in H. influenzae and pneumococcal meningitis.\n\ud83d\udcd0 FORMULA: Dexamethasone = 0.15 mg/kg QDS for 4 days. Give before/with antibiotics."},{"id":20,"domain":"FOP","topic":"Sepsis \u0026 Meningitis","question":"A term neonate has E. coli meningitis on CSF. Which is the most important combination of long-term complications to counsel parents about?","options":["Recurrent bacterial infections","Sensorineural hearing loss only","Hydrocephalus, neurodevelopmental delay, and hearing loss","Epilepsy only"],"answer":2,"explanation":"\u2705 WHY CORRECT: Neonatal bacterial meningitis (especially gram-negative, e.g. E. coli) carries high risk of: hydrocephalus (from scarring of CSF pathways), neurodevelopmental delay, cerebral palsy, hearing loss, and epilepsy.\n\u274c WHY WRONG: Recurrent infections relate to immunodeficiency. Single complications alone are incomplete answers.\n\u26a1 EXAM RULE: Neonatal meningitis: gram-positive (GBS, Listeria) and gram-negative (E. coli) \u2192 treat with ampicillin + cefotaxime. High morbidity: hydrocephalus, NDD, hearing loss.\n\ud83d\udcd0 FORMULA: Neonatal meningitis treatment: ampicillin + cefotaxime for minimum 21 days (gram-negative)."},{"id":21,"domain":"FOP","topic":"Croup \u0026 Stridor","question":"A 2-year-old presents with barking cough, hoarse voice, coryzal illness, and mild stridor at rest. No drooling. SpO\u2082 97%. What is the FIRST-LINE treatment?","options":["Nebulized adrenaline 5 mL 1:1000","Oral dexamethasone 0.15 mg/kg","IV hydrocortisone + hospital admission","Intubation and humidified oxygen"],"answer":1,"explanation":"\u2705 WHY CORRECT: Mild-to-moderate croup = oral dexamethasone (0.15 mg/kg single dose) is first-line. Single dose significantly reduces symptoms and hospitalisation within 6 hours. No drooling distinguishes from epiglottitis.\n\u274c WHY WRONG: Nebulized adrenaline is for severe croup (effect lasts only 2h, risk of rebound). IV hydrocortisone is not required. Intubation is last resort.\n\u26a1 EXAM RULE: Croup severity: mild/moderate \u2192 oral dexa outpatient. Severe (cyanosis/severe recession) \u2192 nebulized adrenaline + oral dexa + PICU.\n\ud83d\udcd0 FORMULA: Dexamethasone 0.15\u20130.6 mg/kg single oral dose. Nebulized adrenaline = 0.4 mL/kg of 1:1000 (max 5 mL)."},{"id":22,"domain":"FOP","topic":"Croup \u0026 Stridor","question":"A 3-year-old has stridor at rest with subcostal recession, SpO\u2082 93%. You give nebulized adrenaline. How long does the effect last and what is the KEY concern?","options":["Effect lasts 6\u20138 hours; no significant concern","Effect lasts 2\u20133 hours; risk of rebound stridor","Effect lasts 24 hours; risk of tachycardia only","Effect lasts 30 minutes; risk of hypoglycaemia"],"answer":1,"explanation":"\u2705 WHY CORRECT: Nebulized adrenaline provides rapid symptomatic relief but the effect lasts only 2\u20133 hours. The KEY clinical concern is rebound worsening of stridor \u2014 therefore the child MUST be observed in hospital for at least 2\u20133 hours after the last dose.\n\u274c WHY WRONG: The effect is short (not 6\u20138h or 24h). Rebound airway obstruction \u2014 not just tachycardia \u2014 is the major concern.\n\u26a1 EXAM RULE: Nebulized adrenaline = short-term only \u2192 always observe for rebound \u2192 ALWAYS give dexamethasone concurrently for lasting effect.\n\ud83d\udcd0 FORMULA: Nebulized adrenaline = 0.4 mL/kg 1:1000 (max 5 mL). Duration of action = 2h. Must admit and observe."},{"id":23,"domain":"FOP","topic":"Croup \u0026 Stridor","question":"A 2-day-old neonate presents with stridor since birth that is worse when supine, improves when prone. What is the MOST LIKELY diagnosis?","options":["Croup (laryngotracheobronchitis)","Epiglottitis","Laryngomalacia","Tracheomalacia"],"answer":2,"explanation":"\u2705 WHY CORRECT: Laryngomalacia is the most common cause of stridor in neonates/infants. Characteristically: stridor present from birth or first few weeks, inspiratory, worse when supine/crying/feeding, better when prone. Due to floppy supraglottic structures that collapse on inspiration.\n\u274c WHY WRONG: Croup affects toddlers (6m\u20133y) with URTI prodrome and barking cough. Epiglottitis causes 'hot potato' voice, drooling. Tracheomalacia causes expiratory or biphasic stridor.\n\u26a1 EXAM RULE: Neonatal inspiratory stridor + positional variation + worse feeding = laryngomalacia. Most resolve by 18\u201324 months.\n\ud83d\udcd0 FORMULA: Stridor: inspiratory = supraglottic. Expiratory = lower airway. Biphasic = subglottic/tracheal."},{"id":24,"domain":"TAS","topic":"Croup \u0026 Stridor","question":"Which organism most commonly causes viral croup (laryngotracheobronchitis)?","options":["RSV","Parainfluenza virus type 1","Influenza B","Adenovirus"],"answer":1,"explanation":"\u2705 WHY CORRECT: Parainfluenza virus type 1 is the most common cause of croup, accounting for ~75% of cases. Affects children 6 months to 3 years. Autumn epidemics. Causes subglottic oedema with characteristic 'steeple sign' on AP neck X-ray.\n\u274c WHY WRONG: RSV causes bronchiolitis primarily. Influenza B can rarely cause croup. Adenovirus causes URTI and conjunctivitis mainly.\n\u26a1 EXAM RULE: Croup = parainfluenza 1 (most common). Epiglottitis = H. influenzae type b (pre-vaccination) or Group A Strep. Bacterial tracheitis = Staph aureus.\n\ud83d\udcd0 FORMULA: Westley croup score: stridor + recession + air entry + cyanosis + level of consciousness."},{"id":25,"domain":"FOP","topic":"Bronchiolitis","question":"A 6-week-old infant has wheeze, poor feeding, SpO\u2082 93% in air. CXR shows hyperinflation. What is the MOST IMPORTANT immediate intervention?","options":["Nebulized salbutamol","Oral dexamethasone","Supplemental oxygen to maintain SpO\u2082 \u226594%","IV aminophylline"],"answer":2,"explanation":"\u2705 WHY CORRECT: Bronchiolitis is managed supportively: oxygen (to maintain SpO\u2082 \u226594%), nasogastric feeding if unable to take orally, and monitoring. No proven benefit of bronchodilators, steroids, or antibiotics in bronchiolitis.\n\u274c WHY WRONG: Bronchodilators (salbutamol, ipratropium) are NOT recommended in bronchiolitis \u2014 RCTs show no benefit. Steroids are ineffective.\n\u26a1 EXAM RULE: Bronchiolitis = supportive only. Oxygen + NG feeds + monitoring. HFNC reduces intubation rate. Ventilate for: apnoea/SpO\u2082 refractory to O\u2082/exhaustion.\n\ud83d\udcd0 FORMULA: Bronchiolitis SpO\u2082 target \u226594%."},{"id":26,"domain":"FOP","topic":"Bronchiolitis","question":"Which is the MOST COMMON causative organism of bronchiolitis?","options":["Parainfluenza virus","Rhinovirus","RSV (Respiratory Syncytial Virus)","Adenovirus"],"answer":2,"explanation":"\u2705 WHY CORRECT: RSV causes ~80% of bronchiolitis cases. Predominantly affects infants \u003c1 year, peak 3\u20136 months, winter epidemics (November\u2013March in UK). Spreads via large droplets and contact.\n\u274c WHY WRONG: Rhinovirus can cause bronchiolitis but less common. Parainfluenza causes croup mainly. Adenovirus causes severe bronchiolitis occasionally but uncommon.\n\u26a1 EXAM RULE: Bronchiolitis = RSV. Prevention in high-risk infants = palivizumab (monthly IM, passive immunization). Now also nirsevimab for all neonates.\n\ud83d\udcd0 FORMULA: Palivizumab = 15 mg/kg IM monthly during RSV season. Indications: ex-premature (\u003c29 wks), CHD, CLD."},{"id":27,"domain":"FOP","topic":"Status Epilepticus","question":"A 4-year-old is having a seizure for 5 minutes. No IV access. What is the FIRST-LINE treatment?","options":["IV lorazepam 0.1 mg/kg","Buccal midazolam or rectal diazepam","IM phenobarbitone","IV phenytoin"],"answer":1,"explanation":"\u2705 WHY CORRECT: Without IV access, first-line benzodiazepine = buccal midazolam OR rectal diazepam. If IV access available = IV lorazepam 0.1 mg/kg.\n\u274c WHY WRONG: IV lorazepam requires IV access. IM phenobarbitone is not first-line in the community. IV phenytoin is second-line (after two doses of benzodiazepine fail).\n\u26a1 EXAM RULE: Step 1 (0 min) = benzodiazepine (IV lorazepam or buccal midazolam or rectal diazepam). Step 2 (10 min) = repeat benzodiazepine. Step 3 (20 min) = IV phenytoin or IV levetiracetam or IV phenobarbitone.\n\ud83d\udcd0 FORMULA: Buccal midazolam = 0.3 mg/kg (max 10 mg). Rectal diazepam = 0.5 mg/kg."},{"id":28,"domain":"FOP","topic":"Status Epilepticus","question":"A child has refractory status epilepticus after IV lorazepam \u00d7 2 and IV phenytoin. Seizure continues. What is the NEXT step?","options":["Give IV valproate","Arrange EEG immediately","RSI and intubation \u2014 thiopentone induction","Give IV magnesium sulphate"],"answer":2,"explanation":"\u2705 WHY CORRECT: Refractory status epilepticus (failing 2 benzodiazepines + phenytoin) requires intubation and anaesthesia. RSI with thiopentone (4 mg/kg) + suxamethonium (2 mg/kg). Transfer to PICU. Thiopentone infusion to achieve burst suppression on EEG.\n\u274c WHY WRONG: IV valproate and levetiracetam are used at the 20-minute stage, not after phenytoin failure. EEG is important but not the immediate priority. Magnesium has no role in non-eclamptic paediatric seizures.\n\u26a1 EXAM RULE: Status epilepticus = seizure \u003e30 minutes (or \u003e5 min ongoing with no signs of stopping). RSI with thiopentone = anaesthetic AND anti-epileptic. PICU care needed.\n\ud83d\udcd0 FORMULA: Thiopentone RSI = 4 mg/kg IV. Suxamethonium = 2 mg/kg."},{"id":29,"domain":"TAS","topic":"Status Epilepticus","question":"Which mechanism explains neuronal damage in prolonged status epilepticus?","options":["Hypoglycaemia alone causes all neuronal death","Excessive glutamate \u2192 NMDA receptor activation \u2192 calcium influx \u2192 cell death","GABA excess causing hyperpolarisation and death","Opioid receptor overstimulation causing apoptosis"],"answer":1,"explanation":"\u2705 WHY CORRECT: Prolonged seizures \u2192 excess glutamate release \u2192 NMDA receptor overactivation \u2192 calcium influx into neurons \u2192 mitochondrial dysfunction \u2192 cell death (excitotoxicity). Hyperthermia and hypoglycaemia compound the injury.\n\u274c WHY WRONG: Hypoglycaemia worsens outcome but is not the primary mechanism. GABA is inhibitory \u2014 its effect prevents seizures. Opioid receptors are not involved.\n\u26a1 EXAM RULE: Status epilepticus pathophysiology = excitotoxicity via NMDA/glutamate + metabolic failure (glucose, O\u2082). ICP rises. Treat ALL metabolic abnormalities concurrently.\n\ud83d\udcd0 FORMULA: In any seizure: ALWAYS give IV dextrose 2 mL/kg 10% if hypoglycaemia present or suspected."},{"id":30,"domain":"FOP","topic":"Shock \u0026 Fluid Resuscitation","question":"A 6-month-old with gastroenteritis has sunken fontanelle, CRT 4 seconds, HR 180, BP low. What is the MOST appropriate immediate management?","options":["Oral rehydration sachets at 50 mL/kg over 4 hours","IV 0.9% NaCl 20 mL/kg bolus over 5\u201310 minutes","IV 5% dextrose 10 mL/kg over 1 hour","Nasogastric 0.9% NaCl at maintenance rate"],"answer":1,"explanation":"\u2705 WHY CORRECT: Signs of SEVERE dehydration with shock \u2192 immediate IV fluid bolus = 0.9% NaCl 20 mL/kg over 5\u201310 minutes as resuscitation. Reassess after each bolus.\n\u274c WHY WRONG: ORS is for mild-moderate dehydration without shock. IV dextrose alone risks hyponatraemia. NG feeds are for moderate dehydration without shock.\n\u26a1 EXAM RULE: Shocked child = IV bolus 20 mL/kg 0.9% NaCl \u2192 reassess \u2192 repeat if needed. BP is a LATE sign of decompensated shock in children.\n\ud83d\udcd0 FORMULA: Fluid bolus = 20 mL/kg 0.9% NaCl. Repeat PRN. Reassess after each bolus."},{"id":31,"domain":"TAS","topic":"Shock \u0026 Fluid Resuscitation","question":"A teenager with a diving accident has bradycardia and hypotension. Spinal cord injury at C5 confirmed. What type of shock is this?","options":["Hypovolaemic shock","Obstructive shock","Cardiogenic shock","Distributive (neurogenic) shock"],"answer":3,"explanation":"\u2705 WHY CORRECT: Neurogenic shock is a form of distributive shock from loss of sympathetic tone following spinal cord injury. Uniquely: bradycardia + hypotension (unlike other forms of shock which cause tachycardia). Loss of vasomotor tone \u2192 peripheral vasodilation \u2192 relative hypovolaemia.\n\u274c WHY WRONG: Hypovolaemic shock causes tachycardia. Obstructive shock = cardiac tamponade/tension pneumothorax. Cardiogenic = myocardial failure.\n\u26a1 EXAM RULE: Neurogenic shock = bradycardia + hypotension (unique among shock types). Treat with IV fluids + vasopressors (noradrenaline for alpha effect).\n\ud83d\udcd0 FORMULA: Types of shock: Hypovolaemic, Distributive (septic/neurogenic/anaphylactic), Cardiogenic, Obstructive."},{"id":32,"domain":"FOP","topic":"SVT \u0026 Arrhythmias","question":"A 3-month-old infant is in SVT with HR 260, poor perfusion, and reduced consciousness. What is the MOST appropriate immediate treatment?","options":["Vagal manoeuvres \u2014 ice on face","IV adenosine 100 mcg/kg","Synchronized DC cardioversion 1 J/kg","Carotid sinus massage"],"answer":2,"explanation":"\u2705 WHY CORRECT: Haemodynamically UNSTABLE SVT (poor perfusion, reduced consciousness) \u2192 requires IMMEDIATE synchronized DC cardioversion 1 J/kg under sedation.\n\u274c WHY WRONG: Vagal manoeuvres and adenosine are for STABLE SVT. In an unstable infant, there is no time to attempt adenosine first. Carotid massage not performed in infants.\n\u26a1 EXAM RULE: Stable SVT = vagal manoeuvres \u2192 adenosine. Unstable SVT (shocked) = synchronized cardioversion 1 J/kg \u2192 2 J/kg.\n\ud83d\udcd0 FORMULA: SVT in infant: HR \u003e220 bpm. Adenosine: 100 \u2192 200 \u2192 300 mcg/kg rapid IV. Cardioversion: 1 J/kg \u2192 2 J/kg."},{"id":33,"domain":"FOP","topic":"Burns","question":"A 5-year-old (20 kg) suffers 15% partial-thickness burns. How much resuscitation fluid is needed in the first 8 hours from TIME OF INJURY?","options":["300 mL","600 mL","1200 mL","3000 mL"],"answer":1,"explanation":"\u2705 WHY CORRECT: ERN Parkland formula: Fluid = % burn \u00d7 weight \u00d7 4 = 15 \u00d7 20 \u00d7 4 = 1200 mL total over 24h. HALF (600 mL) is given in the first 8 hours from time of INJURY, the other half over the next 16 hours. Plus maintenance fluids separately.\n\u274c WHY WRONG: 1200 mL is the total 24h volume, not the first 8h volume. 300 mL is incorrect. 3000 mL is excessive.\n\u26a1 EXAM RULE: Burns: % \u00d7 weight \u00d7 4 = total fluid over 24h. Half in first 8h from INJURY (not from hospital arrival). Plus maintenance.\n\ud83d\udcd0 FORMULA: Resus fluid = % burn \u00d7 weight (kg) \u00d7 4. Half in 8h. Target urine output = 2 mL/kg/h."},{"id":34,"domain":"FOP","topic":"Burns","question":"Which burn pattern is MOST concerning for non-accidental injury?","options":["Scald burn on back of hand with splash marks","Uniform-depth burn with clear demarcation on feet/lower legs ('stocking' distribution)","Graze burn on forehead from falling","Sunburn on shoulders after beach day"],"answer":1,"explanation":"\u2705 WHY CORRECT: 'Stocking' or 'glove' distribution burns (hands/feet with clear waterline) suggest immersion scalding \u2014 child held in hot water deliberately. Features of NAI burns: uniform depth, clear margins, no splash marks, bilateral symmetry, shape inconsistent with mechanism.\n\u274c WHY WRONG: Accidental scalds typically have splash marks and irregular depth. Graze on forehead from falling is typical of accidental injury.\n\u26a1 EXAM RULE: NAI burn features: uniform depth, clear demarcation (immersion), no splash marks, perineal/buttock burns in nappy area, burns inconsistent with developmental stage.\n\ud83d\udcd0 FORMULA: Burns NAI: think about developmental stage, delay in presentation, inconsistent history, other injuries."},{"id":35,"domain":"FOP","topic":"Burns","question":"A child sustains a first-degree burn on the forearm. What is the correct first-aid measure?","options":["Apply ice directly for 10 minutes","Cool running water for 20 minutes","Apply butter or cream immediately","Cover with dry bandage only \u2014 do not use water"],"answer":1,"explanation":"\u2705 WHY CORRECT: First aid for all burns = cool running water for 20 minutes (tepid, not ice-cold). This minimises tissue injury and provides analgesia. Ice is contraindicated (causes vasoconstriction and hypothermia).\n\u274c WHY WRONG: Ice causes vasoconstriction, worsens injury, and hypothermia. Butter/creams trap heat. Dry covering alone doesn't address the burn.\n\u26a1 EXAM RULE: Burns first aid = 20 minutes cool running water \u2192 remove clothing/jewellery \u2192 cover with clean non-fluffy dressing/cling film \u2192 analgesia \u2192 assess.\n\ud83d\udcd0 FORMULA: Cool water = ~15\u00b0C for 20 minutes. Do NOT use ice. Re-cover and keep warm to prevent hypothermia."},{"id":36,"domain":"TAS","topic":"Drowning \u0026 Hypothermia","question":"A child is rescued after 8 minutes of submersion in cold water (12\u00b0C). Temperature is 28\u00b0C. There is no cardiac output. When should defibrillation be performed?","options":["Defibrillate repeatedly until VF terminates","Defibrillate once, then delay further shocks until temperature \u003e30\u00b0C","Do not defibrillate until temperature is \u003e35\u00b0C","Defibrillation is absolutely contraindicated below 30\u00b0C"],"answer":1,"explanation":"\u2705 WHY CORRECT: In hypothermia (\u003c30\u00b0C), VF may be refractory to defibrillation. Guideline: attempt ONE defibrillation, then withhold further shocks until core temperature \u003e30\u00b0C, even if VF persists. Continue CPR and active rewarming. Adrenaline dose interval is doubled at 30\u201335\u00b0C.\n\u274c WHY WRONG: Repeated shocks below 30\u00b0C are ineffective. Defibrillation is attempted (one shock), not completely withheld. The threshold is 30\u00b0C, not 35\u00b0C.\n\u26a1 EXAM RULE: Cold water drowning: 'Not dead until warm and dead.' Continue CPR until rewarmed to \u226532\u00b0C. Hypothermic VF: 1 shock \u2192 wait for \u003e30\u00b0C. Poor prognosis: pH \u003c7.1, PO\u2082 \u003c8 kPa.\n\ud83d\udcd0 FORMULA: Hypothermia: \u003c35\u00b0C = mild; \u003c32\u00b0C = moderate; \u003c28\u00b0C = severe. Minimum rewarming to pronounce death = 32\u00b0C."},{"id":37,"domain":"TAS","topic":"Head Injury \u0026 Raised ICP","question":"A child with severe head injury has ICP of 30 mmHg and MAP of 65 mmHg. What is the cerebral perfusion pressure (CPP)?","options":["30 mmHg","35 mmHg","65 mmHg","95 mmHg"],"answer":1,"explanation":"\u2705 WHY CORRECT: CPP = MAP \u2212 ICP = 65 \u2212 30 = 35 mmHg. Normal minimum CPP: infants/young children \u226540 mmHg; teenagers \u226560 mmHg. A CPP of 35 mmHg is critically low and warrants urgent intervention.\n\u274c WHY WRONG: CPP is not MAP alone, nor ICP alone, nor their sum.\n\u26a1 EXAM RULE: Monro-Kellie doctrine: brain + CSF + arterial blood + venous blood in fixed skull. Rising ICP \u2192 compensate by squeezing CSF/venous blood \u2192 then decompensate. Clinical signs: bradycardia + hypertension + dilating pupils (Cushing's triad).\n\ud83d\udcd0 FORMULA: CPP = MAP \u2212 ICP. Target CPP: \u226540 mmHg (infant/child), \u226560 mmHg (adolescent)."},{"id":38,"domain":"TAS","topic":"Head Injury \u0026 Raised ICP","question":"In a child with severe head injury and raised ICP, what is the TARGET pCO\u2082 during ventilation?","options":["2.5\u20133.5 kPa (aggressive hyperventilation)","4.5 kPa (low-normal)","6.0\u20137.0 kPa (permissive hypercapnia)","5.5\u20136.0 kPa"],"answer":1,"explanation":"\u2705 WHY CORRECT: Target pCO\u2082 = 4.5 kPa (low-normal). CO\u2082 is a potent cerebral vasodilator. Keeping CO\u2082 at 4.5 kPa causes mild cerebral vasoconstriction \u2192 reduces cerebral blood volume \u2192 reduces ICP. Aggressive hyperventilation (\u003c3.5 kPa) causes cerebral ischaemia.\n\u274c WHY WRONG: Aggressive hyperventilation (2.5\u20133.5 kPa) is no longer recommended. Permissive hypercapnia (6.0\u20137.0 kPa) is used for asthma/bronchiolitis ventilation, NOT head injury.\n\u26a1 EXAM RULE: Head injury: pCO\u2082 ~4.5 kPa + pO\u2082 \u003e10 kPa + normoglycaemia + normothermia + head elevated 20\u201330\u00b0 + serum Na \u003e140.\n\ud83d\udcd0 FORMULA: Use noradrenaline to maintain MAP. Mannitol/hypertonic saline for acute ICP spikes."},{"id":39,"domain":"FOP","topic":"Poisoning \u0026 Overdose","question":"A 15-year-old ingests 20 paracetamol tablets 4 hours ago. She is alert. What is the MOST IMPORTANT initial investigation?","options":["Liver function tests (bilirubin, ALT)","Paracetamol level at 4 hours post-ingestion and plot on treatment nomogram","Urinary toxicology screen","ECG for QT prolongation"],"answer":1,"explanation":"\u2705 WHY CORRECT: Paracetamol overdose: the serum paracetamol level measured at \u22654 hours post-ingestion is plotted on the treatment nomogram to determine if N-acetylcysteine (NAC) is needed.\n\u274c WHY WRONG: LFTs are important but cannot guide immediate treatment decision like the nomogram. Urine toxicology is for unknown overdose. QT prolongation concerns tricyclics, not paracetamol.\n\u26a1 EXAM RULE: Paracetamol overdose antidote = N-acetylcysteine (NAC). Risk of hepatotoxicity peaks 72\u201396h post-ingestion. Staggered overdose = treat regardless of level.\n\ud83d\udcd0 FORMULA: Toxic dose = \u003e150 mg/kg or \u003e75 mg/kg in high-risk patients. Antidote = IV NAC (150 mg/kg loading dose)."},{"id":40,"domain":"FOP","topic":"Poisoning \u0026 Overdose","question":"A child is found unconscious after taking their father's methadone. What is the ANTIDOTE?","options":["Flumazenil \u2014 reverses miosis and sedation","Naloxone \u2014 reverses miosis, respiratory depression, and reduced conscious level","N-acetylcysteine \u2014 for hepatotoxicity","Atropine \u2014 for bradycardia and miosis"],"answer":1,"explanation":"\u2705 WHY CORRECT: Methadone is an opioid. Opioid toxidrome: pinpoint pupils (miosis) + respiratory depression + reduced conscious level. Antidote = naloxone (opioid receptor antagonist). Methadone has very long half-life (24\u201336h) \u2192 repeated naloxone doses or infusion may be needed.\n\u274c WHY WRONG: Flumazenil reverses benzodiazepines. NAC is for paracetamol. Atropine reverses organophosphate toxidrome.\n\u26a1 EXAM RULE: Opioid toxidrome = miosis + respiratory depression + sedation \u2192 naloxone. Methadone: long half-life \u2192 may need naloxone infusion.\n\ud83d\udcd0 FORMULA: Naloxone: 10 mcg/kg IV/IO/IM (neonate: 100 mcg/kg). Repeat every 2\u20133 min if no response."},{"id":41,"domain":"FOP","topic":"Intussusception","question":"A 9-month-old presents with colicky abdominal pain, vomiting, and blood-mixed mucus in stools. Sausage-shaped mass in right upper quadrant. What is the FIRST-LINE investigation?","options":["Abdominal X-ray","CT abdomen","Ultrasound abdomen","Barium enema"],"answer":2,"explanation":"\u2705 WHY CORRECT: Abdominal ultrasound is the investigation of choice for suspected intussusception. The classic finding is the 'target sign' (doughnut sign) \u2014 layers of invaginated bowel in cross-section. Sensitive, specific, non-ionising.\n\u274c WHY WRONG: AXR may show signs but is not diagnostic. CT is higher radiation. Barium enema is now used therapeutically, not diagnostically.\n\u26a1 EXAM RULE: Intussusception: peak age 5\u20139 months, ileocaecal junction most common. Classic triad: colicky pain + vomiting + redcurrant jelly stool. Investigation = USS. Treatment = air/hydrostatic enema reduction.\n\ud83d\udcd0 FORMULA: Intussusception: ileocaecal junction 90%. Lead point in \u003e2 yr = Meckel's, polyp, lymphoma."},{"id":42,"domain":"FOP","topic":"Intussusception","question":"A 3-year-old has confirmed intussusception on USS, haemodynamically stable, no peritonism. What is the TREATMENT OF CHOICE?","options":["Emergency surgical reduction only","Air/CO\u2082 enema under radiological guidance","IV antibiotics and watchful waiting","Manual reduction under GA immediately"],"answer":1,"explanation":"\u2705 WHY CORRECT: Pneumatic (air) or hydrostatic (saline) enema reduction under radiological guidance is the first-line treatment for stable intussusception without peritonitis or perforation. Success rate ~80\u201390%. Surgical reduction reserved for: failed enema, peritonitis, perforation, or haemodynamic instability.\n\u274c WHY WRONG: Immediate surgery is not first-line in stable uncomplicated cases. Antibiotics alone will not reduce intussusception.\n\u26a1 EXAM RULE: Intussusception \u2192 USS confirms \u2192 air enema if stable/no perforation. Contraindications to enema: peritonitis, perforation, haemodynamic instability.\n\ud83d\udcd0 FORMULA: Enema success ~85%. Recurrence rate after enema ~5\u201310%."},{"id":43,"domain":"FOP","topic":"Hypoglycaemia","question":"A neonate (3.7 kg) develops hypoglycaemia (BG 1.8 mmol/L) at 4 hours of age. What is the CORRECT acute treatment?","options":["Oral glucose gel (40% dextrose) applied to buccal mucosa","IV bolus 2 mL/kg 10% dextrose","IV bolus 2 mL/kg 50% dextrose","Glucagon 1 mg IM"],"answer":1,"explanation":"\u2705 WHY CORRECT: Symptomatic neonatal hypoglycaemia: IV 10% dextrose 2\u20133 mL/kg bolus. Then increase maintenance rate. 50% dextrose is CONTRAINDICATED in neonates (osmotic injury, seizures). Glucagon used in older infants without IV access.\n\u274c WHY WRONG: Buccal dextrose gel is for prophylaxis in at-risk neonates (pre-feed), not treatment of established hypoglycaemia needing IV treatment. 50% dextrose risks severe osmotic damage.\n\u26a1 EXAM RULE: Neonatal hypoglycaemia: BG \u003c2.6 mmol/L = treat. IV 10% dextrose 2 mL/kg bolus. NEVER use 50% dextrose in neonates.\n\ud83d\udcd0 FORMULA: Glucose infusion rate (GIR) maintenance = 6\u20138 mg/kg/min in neonates."},{"id":44,"domain":"TAS","topic":"Hypoglycaemia","question":"A child presents with hypoglycaemia: BG low, insulin HIGH, C-peptide LOW, ketones absent. What is the MOST LIKELY diagnosis?","options":["Hyperinsulinism of infancy (congenital)","Exogenous insulin administration (factitious)","Ketotic hypoglycaemia","Glycogen storage disease"],"answer":1,"explanation":"\u2705 WHY CORRECT: Low BG + high insulin + LOW C-peptide + no ketones = exogenous insulin. C-peptide is co-secreted with endogenous insulin in equimolar amounts. Exogenous insulin has no C-peptide. This pattern suggests insulin factitiously given to the child (safeguarding concern).\n\u274c WHY WRONG: Hyperinsulinism of infancy: high insulin AND high C-peptide. Ketotic hypoglycaemia: high ketones. GSD causes hepatomegaly and lactic acidosis.\n\u26a1 EXAM RULE: C-peptide: endogenous hyperinsulinism = high insulin + HIGH C-peptide. Exogenous insulin = high insulin + LOW C-peptide. Key TAS distinction.\n\ud83d\udcd0 FORMULA: During hypoglycaemia screen: measure insulin, C-peptide, ketones, cortisol, GH, fatty acids, lactate, ammonia."},{"id":45,"domain":"FOP","topic":"Dehydration","question":"A 2-year-old has been vomiting for 48h. On examination: sunken eyes, dry mouth, CRT 2s, HR 135, still playful, passing small amounts of urine. What is the estimated degree of dehydration and best management?","options":["Mild (3\u20135%) \u2014 discharge home with ORS","Moderate (5\u201310%) \u2014 trial of ORS via oral or nasogastric route","Severe (\u003e10%) \u2014 immediate IV fluid resuscitation bolus","No dehydration \u2014 reassurance only"],"answer":1,"explanation":"\u2705 WHY CORRECT: Clinical features (sunken eyes, dry mouth, HR 135, CRT 2s but still playful and some urine output) = moderate dehydration (5\u201310%). Management = ORS trial \u2014 oral if tolerated, or nasogastric if not.\n\u274c WHY WRONG: Mild dehydration (\u003c5%) \u2014 child appears well, moist MM. Severe (\u003e10%) \u2014 lethargic, severely reduced urine output, prolonged CRT \u003e3s, shock signs \u2192 IV bolus. No CRT/HR changes = no dehydration.\n\u26a1 EXAM RULE: Dehydration: mild (\u003c5%), moderate (5\u201310%), severe (\u003e10%). Avoid hyponatraemia \u2014 use 0.9% NaCl/ORS.\n\ud83d\udcd0 FORMULA: ORS rate for moderate dehydration = 50 mL/kg over 4 hours for replacement + maintenance."},{"id":46,"domain":"FOP","topic":"Neonatal Resuscitation","question":"A neonate is born at 36 weeks after a difficult delivery. At 1 minute, HR is 60 bpm, irregular breathing, cyanotic. Mother received pethidine 2 hours before delivery. What is the CORRECT sequence of initial management?","options":["Naloxone immediately \u2192 then ventilation","Dry, stimulate, position airway \u2192 5 inflation breaths \u2192 if HR remains \u003c60, start chest compressions","Intubate immediately without prior assessment","IV adrenaline first, then ventilate"],"answer":1,"explanation":"\u2705 WHY CORRECT: Neonatal resuscitation: (1) Dry, stimulate, assess; (2) Not breathing/bradycardic \u2192 5 inflation breaths; (3) HR still \u003c60 \u2192 chest compressions at 3:1; (4) IV/IO adrenaline if no response. Naloxone is NOT given until breathing is established.\n\u274c WHY WRONG: Naloxone first is dangerous \u2014 if infant has HIE or other pathology, removing opioid effect doesn't help ventilation. Immediate intubation skips simpler steps. Adrenaline is last resort.\n\u26a1 EXAM RULE: Neonatal resus: Dry \u2192 Assess \u2192 Inflation breaths \u2192 Compressions (if HR \u003c60) \u2192 Adrenaline. Naloxone = give only AFTER breathing is established.\n\ud83d\udcd0 FORMULA: Neonatal inflation breaths = 5 breaths at 30 cmH\u2082O for 2\u20133 seconds each."},{"id":47,"domain":"FOP","topic":"Neonatal Resuscitation","question":"In a developing country setting, what is the BEST strategy to protect against neonatal tetanus?","options":["Give tetanus toxoid to the baby at birth","Give tetanus immunoglobulin to all newborns","Vaccinate pregnant mothers with tetanus toxoid during pregnancy","Sterile cord care alone"],"answer":2,"explanation":"\u2705 WHY CORRECT: Maternal tetanus toxoid vaccination during pregnancy provides passive immunity to the neonate via transplacental IgG transfer. This is the most effective strategy in resource-limited settings.\n\u274c WHY WRONG: Tetanus toxoid at birth has no immediate effect (takes weeks). Immunoglobulin is not practical for population-wide prophylaxis. Sterile cord care reduces but doesn't eliminate risk.\n\u26a1 EXAM RULE: Maternal vaccination = most effective neonatal protection for tetanus. Same principle applies to pertussis (maternal Tdap in pregnancy protects infant before their own vaccination).\n\ud83d\udcd0 FORMULA: Maternal anti-tetanus IgG crosses placenta in third trimester \u2192 protects neonate for weeks to months."},{"id":48,"domain":"TAS","topic":"Poisoning \u0026 Overdose","question":"A child ingests aspirin (salicylate) overdose. Which treatment increases urinary salicylate excretion?","options":["Acidification of urine with ammonium chloride","Alkalinisation of urine with IV sodium bicarbonate (forced alkaline diuresis)","Activated charcoal only","Dialysis is never needed"],"answer":1,"explanation":"\u2705 WHY CORRECT: Salicylate is a weak acid. In alkaline urine (pH \u003e7.5), salicylate is ionised (charged), cannot be reabsorbed by renal tubules, and is excreted in urine. IV sodium bicarbonate \u2192 forced alkaline diuresis. Also used for phenobarbitone overdose.\n\u274c WHY WRONG: Acidifying urine increases tubular reabsorption of salicylate. Charcoal alone insufficient for severe overdose. Haemodialysis IS needed for severe toxicity (levels \u003e700 mg/L).\n\u26a1 EXAM RULE: Forced alkaline diuresis = aspirin + phenobarbitone. Principle = ion-trapping weak acids in alkaline urine. Toxidrome: tinnitus + hyperventilation + mixed respiratory alkalosis/metabolic acidosis.\n\ud83d\udcd0 FORMULA: Salicylate overdose: tinnitus + hyperventilation + mixed respiratory alkalosis/metabolic acidosis."},{"id":49,"domain":"FOP","topic":"Consent \u0026 Ethics in Emergency","question":"A 5-year-old needs emergency appendectomy. The mother cannot be contacted; the grandmother is present. Who should give consent?","options":["Grandmother (next of kin)","The operating surgeon, under doctrine of necessity","Teacher who brought the child","Social worker"],"answer":1,"explanation":"\u2705 WHY CORRECT: In an emergency where parents/legal guardians cannot be contacted and the procedure is immediately necessary to preserve life, the operating surgeon can proceed under the 'doctrine of necessity' (best interests). Grandmother, teacher, and social worker do not have parental responsibility.\n\u274c WHY WRONG: Grandmother does not have parental responsibility unless formally granted. Teacher has no consent authority. Social worker for safeguarding/non-urgent situations.\n\u26a1 EXAM RULE: Consent: Child (Gillick competent) \u003e Parent with PR \u003e Court. Genuine emergency threatening life = treat in best interests, document fully.\n\ud83d\udcd0 FORMULA: Parental responsibility: mother always has PR. Father has PR if married OR named on birth certificate (from 2003) OR via PR agreement/court order."},{"id":50,"domain":"FOP","topic":"Consent \u0026 Ethics in Emergency","question":"A 16-year-old girl (Gillick competent) is physically abused by her mother. Father unavailable. The girl consents to physical examination. Who provides valid consent?","options":["Mother","Father","The child herself","Teacher who brought her"],"answer":2,"explanation":"\u2705 WHY CORRECT: A Gillick competent child (or a child aged \u226516) can consent to their own medical treatment/examination independently. The child's consent is valid and sufficient.\n\u274c WHY WRONG: The abusive mother cannot override a competent child's consent. Father is unavailable. Teacher has no legal standing.\n\u26a1 EXAM RULE: Gillick competence: child \u003c16 who fully understands proposed treatment can consent independently. Key for contraception, safeguarding, and emergency scenarios.\n\ud83d\udcd0 FORMULA: Fraser guidelines (contraception) vs Gillick competence (broader medical decisions). Both = child can consent if has sufficient understanding."},{"id":51,"domain":"FOP","topic":"Acute Abdomen","question":"A 6-year-old has 24h of fever, vomiting, localised right iliac fossa tenderness, and guarding. CRT 3s, HR 120. What is the MOST LIKELY diagnosis?","options":["Mesenteric lymphadenitis","Intussusception","Appendicitis","Gastroenteritis"],"answer":2,"explanation":"\u2705 WHY CORRECT: Localised RIF tenderness + guarding + fever + unwell child = appendicitis until proven otherwise. In children, appendicitis may be more atypical. High WCC and CRP support diagnosis. USS or CT for confirmation.\n\u274c WHY WRONG: Mesenteric lymphadenitis: less focal, softer abdomen, often with URTI. Intussusception: younger child (5\u20139m), colicky pain, redcurrant stool. Gastroenteritis: less focal tenderness, no guarding.\n\u26a1 EXAM RULE: Appendicitis: peak age 10\u201315 years. Perforated appendicitis more common in young children (\u003c5 yr) as they can't describe symptoms well. Always consider in child with abdominal pain + fever + tenderness.\n\ud83d\udcd0 FORMULA: USS first (reduces radiation). High WCC + high CRP + localised RIF = appendicitis until proven otherwise."},{"id":52,"domain":"FOP","topic":"Near-Miss \u0026 Paediatric Emergencies","question":"A 3-month-old with congenital neutropenia has a temperature of 38.7\u00b0C. The mother asks what to do. What is the CORRECT advice?","options":["Give paracetamol and monitor at home","Bring to hospital immediately","Give oral antibiotics at home and review in 24h","Wait 48h for fever to resolve"],"answer":1,"explanation":"\u2705 WHY CORRECT: Congenital neutropenia = febrile child has no neutrophil defence against bacteria = life-threatening sepsis risk. Any fever in a child with known neutropenia requires urgent hospital assessment, blood cultures, and empirical IV antibiotics \u2014 do not manage at home.\n\u274c WHY WRONG: Home management is dangerous. Oral antibiotics may be insufficient and delay IV treatment.\n\u26a1 EXAM RULE: Immunocompromised child with fever = hospital admission + IV broad-spectrum antibiotics as emergency. Includes: oncology patients, primary immunodeficiency, neutropenia, transplant patients.\n\ud83d\udcd0 FORMULA: Febrile neutropenia = ANC \u003c0.5 \u00d7 10\u2079/L + temp \u226538\u00b0C \u2192 IV piperacillin-tazobactam (or ceftazidime) within 1 hour."},{"id":53,"domain":"FOP","topic":"Near-Miss \u0026 Paediatric Emergencies","question":"A 15-year-old who ingested 20 paracetamol tablets escapes from the ward during admission and hasn't returned home. What is the MOST APPROPRIATE action?","options":["Ask hospital security to search","Contact social services","Call the police","Inform senior staff only"],"answer":2,"explanation":"\u2705 WHY CORRECT: A vulnerable patient (self-harm, ongoing risk to life) who is a minor has escaped \u2014 this constitutes a risk to life situation. The correct action is to contact the police immediately. Safeguarding and mental health teams must also be involved.\n\u274c WHY WRONG: Hospital security has limited authority. Social services is appropriate but not the immediate action. Informing senior staff alone is insufficient.\n\u26a1 EXAM RULE: Missing vulnerable child (self-harm/overdose) = police + safeguarding. Document all actions. Involve MH team.\n\ud83d\udcd0 FORMULA: Under 18 + missing + at risk = police + safeguarding. 16\u201317 yr = may have mental capacity but parental responsibility may still apply."},{"id":54,"domain":"TAS","topic":"Near-Miss \u0026 Paediatric Emergencies","question":"A child with spinal cord injury at C4 is in neurogenic shock. Which vasopressor is most appropriate?","options":["Adrenaline infusion","Dobutamine","Noradrenaline (primarily alpha-1 agonist)","Milrinone"],"answer":2,"explanation":"\u2705 WHY CORRECT: Neurogenic shock = loss of sympathetic vasomotor tone \u2192 peripheral vasodilation. Treatment requires alpha-1 receptor agonism to restore vasoconstriction \u2192 noradrenaline is the vasopressor of choice. Bradycardia may coexist \u2014 atropine may be needed.\n\u274c WHY WRONG: Dobutamine is for low cardiac output states. Milrinone is an inodilator \u2014 WORSENS vasodilation.\n\u26a1 EXAM RULE: Noradrenaline (\u03b11 dominant) = vasoplegia/septic/neurogenic shock. Dobutamine (\u03b21 dominant) = cardiogenic shock with low output.\n\ud83d\udcd0 FORMULA: \u03b11 = vasoconstriction. \u03b21 = \u2191HR + contractility. \u03b22 = vasodilation + bronchodilation."},{"id":55,"domain":"FOP","topic":"Cardiac Arrest \u0026 Resuscitation","question":"A 2-year-old child is choking on a grape. He is conscious but has ineffective cough and cannot speak. What is the CORRECT immediate action?","options":["Perform abdominal thrusts (Heimlich manoeuvre) immediately","Perform 5 back blows followed by 5 abdominal thrusts","Perform 5 back blows followed by 5 chest thrusts (NOT abdominal thrusts)","Perform blind finger sweep of the mouth"],"answer":1,"explanation":"\u2705 WHY CORRECT: For a CHILD (1 year to puberty) with severe choking (ineffective cough): 5 back blows + 5 abdominal thrusts (Heimlich). For an INFANT (\u003c1 year): 5 back blows + 5 CHEST thrusts (not abdominal).\n\u274c WHY WRONG: Abdominal thrusts alone without back blows is incomplete. Chest thrusts (not abdominal) are used in infants. Blind finger sweeps are contraindicated.\n\u26a1 EXAM RULE: Child choking: 5 back blows \u2192 5 abdominal thrusts. Infant choking: 5 back blows \u2192 5 chest thrusts. Unconscious \u2192 start CPR.\n\ud83d\udcd0 FORMULA: Choking: conscious \u2192 back blows + thrusts. Unconscious \u2192 CPR + look in mouth before breaths."},{"id":56,"domain":"FOP","topic":"SVT \u0026 Arrhythmias","question":"A 5-year-old in stable SVT (HR 220, alert, good perfusion). Valsalva manoeuvre fails. What is given NEXT?","options":["IV amiodarone 5 mg/kg","IV adenosine 100 mcg/kg rapid bolus into a large vein + flush","Oral beta-blocker","DC cardioversion 1 J/kg"],"answer":1,"explanation":"\u2705 WHY CORRECT: Stable SVT: vagal manoeuvres fail \u2192 IV adenosine 100 mcg/kg rapid IV bolus + immediate large saline flush into a large/central vein. Must have ECG monitoring. Escalate: 200 \u2192 300 mcg/kg if needed.\n\u274c WHY WRONG: Amiodarone is not first-line in stable SVT. Oral drugs have slow onset. DC cardioversion is for haemodynamically unstable SVT.\n\u26a1 EXAM RULE: Adenosine must be given RAPIDLY (short half-life ~10s) into large vein followed immediately by large saline flush. Side effects: chest tightness, flushing, sense of doom \u2014 short-lived.\n\ud83d\udcd0 FORMULA: Adenosine doses: 100 \u2192 200 \u2192 300 mcg/kg. Max 12 mg single dose (if \u003e1 month). Half-life ~10 seconds."},{"id":57,"domain":"TAS","topic":"Sepsis \u0026 Meningitis","question":"In a baby with hydrocephalus and pneumococcal meningitis, which extraocular muscle palsy develops FIRST from raised ICP?","options":["CN III palsy \u2014 ptosis and downward/outward deviation","CN VI (abducens) palsy \u2014 failure of lateral gaze (convergent squint)","CN IV palsy \u2014 superior oblique weakness","CN VII palsy \u2014 facial droop"],"answer":1,"explanation":"\u2705 WHY CORRECT: CN VI (abducens nerve) has the longest intracranial course and is most vulnerable to raised ICP as a 'false localizing sign'. It runs from the pons along the base of skull \u2014 compression causes ipsilateral lateral rectus palsy \u2192 convergent squint (esotropia) + failure of lateral gaze.\n\u274c WHY WRONG: CN III compression occurs later and from uncal herniation (produces fixed dilated pupil + 'down and out' eye). CN IV palsy less common. CN VII not compressed by raised ICP.\n\u26a1 EXAM RULE: CN VI palsy = earliest sign of raised ICP (false localizing sign). CN III palsy (fixed dilated pupil) = late/herniation sign. This question recurs in TAS papers.\n\ud83d\udcd0 FORMULA: CN VI = lateral rectus = ABducens = ABduction of eye. Palsy \u2192 eye deviates medially (convergent squint)."},{"id":58,"domain":"FOP","topic":"Seizure","question":"A 4-year-old has a first-ever febrile generalised tonic-clonic seizure lasting 8 minutes, stopping spontaneously. Temperature 39\u00b0C. What is the MOST APPROPRIATE plan for future febrile seizures?","options":["Start regular anticonvulsants (sodium valproate) now","Prescribe PRN buccal midazolam \u2014 advise parents to use if seizure \u003e5 minutes","Admit for 72-hour EEG monitoring","Reassure with no treatment or rescue medication"],"answer":1,"explanation":"\u2705 WHY CORRECT: Simple febrile seizure (\u003c15 min, generalised, once in 24h) = benign, no ongoing treatment needed. However, parents should be given buccal midazolam (or rectal diazepam) for use if seizure exceeds 5 minutes. Routine anticonvulsants are NOT indicated.\n\u274c WHY WRONG: Regular anticonvulsants not started for simple febrile seizures. EEG not routinely indicated. 'Reassure only' without rescue medication is incomplete \u2014 parents need a seizure action plan.\n\u26a1 EXAM RULE: Simple febrile seizure: no prophylactic anticonvulsants. Give rescue benzodiazepine for parental use if \u003e5 min. Recurrence risk ~30%.\n\ud83d\udcd0 FORMULA: Complex febrile seizure = focal OR \u003e15 min OR recurs within 24h \u2192 higher risk \u2192 refer to neurology."},{"id":59,"domain":"FOP","topic":"Burns","question":"A child with severe burns should be transferred to a specialist burns centre for which characteristic?","options":["2% superficial burn on forearm","8% partial-thickness burn on trunk","6% full-thickness burn on lower leg","Superficial sunburn involving both arms"],"answer":2,"explanation":"\u2705 WHY CORRECT: Indications for transfer to burns centre: \u226510% partial/full thickness, \u22655% full thickness, burns to special areas (face/hands/feet/perineum), circumferential burns, inhalational burns, chemical/electrical burns. A 6% full-thickness burn exceeds the 5% full-thickness threshold.\n\u274c WHY WRONG: 2% superficial = manage locally. 8% partial-thickness is below 10% (unless special area). Superficial sunburn doesn't meet criteria.\n\u26a1 EXAM RULE: Burns transfer: \u226510% any burns; \u22655% full thickness; ANY special area; circumferential; inhalational; electrical; chemical.\n\ud83d\udcd0 FORMULA: Burns depth: superficial (red, painful). Partial thickness (blistered, pink, painful). Full thickness (white/charred, painless, leathery)."},{"id":60,"domain":"TAS","topic":"Cardiac Arrest \u0026 Resuscitation","question":"Which of the following is a SHOCKABLE rhythm in paediatric cardiac arrest?","options":["Asystole","Pulseless electrical activity (PEA)","Ventricular fibrillation","Sinus bradycardia with pulse"],"answer":2,"explanation":"\u2705 WHY CORRECT: Shockable rhythms = VF (ventricular fibrillation) + pVT (pulseless ventricular tachycardia). Uncommon in children but occur with hypothermia, electrocution, cardiac disease, TCA poisoning, hyperkalaemia.\n\u274c WHY WRONG: Asystole and PEA are non-shockable. Sinus bradycardia with a pulse is not a cardiac arrest rhythm.\n\u26a1 EXAM RULE: Non-shockable (most common in children) = asystole + PEA \u2192 CPR + adrenaline. Shockable (uncommon) = VF + pVT \u2192 CPR + defibrillate + adrenaline (after 3rd shock) + amiodarone (after 3rd shock).\n\ud83d\udcd0 FORMULA: VF causes: hypothermia, electrocution, cardiac disease (long QT, HCM), TCA overdose, hyperkalaemia."},{"id":61,"domain":"TAS","topic":"DKA","question":"In DKA, what is the mechanism of the elevated anion gap metabolic acidosis?","options":["Bicarbonate loss through the gut","Accumulation of ketoacids (beta-hydroxybutyrate and acetoacetate) as unmeasured anions","Hyperchloraemia from saline administration","Lactic acidosis from impaired perfusion"],"answer":1,"explanation":"\u2705 WHY CORRECT: Ketoacids dissociate, releasing H\u207a (buffered by HCO\u2083\u207b, consuming it) and their conjugate bases (ketoanions) accumulate as unmeasured anions \u2192 high anion gap. AG = Na\u207a \u2212 (Cl\u207b + HCO\u2083\u207b). Ketoanions occupy the gap.\n\u274c WHY WRONG: Gut bicarbonate loss causes normal anion gap (hyperchloraemic) acidosis. Hyperchloraemia from saline is normal AG acidosis. Lactic acidosis also elevates AG but is not the primary mechanism.\n\u26a1 EXAM RULE: DKA = HIGH anion gap metabolic acidosis with respiratory compensation (Kussmaul breathing). NOT hyperchloraemic acidosis initially.\n\ud83d\udcd0 FORMULA: Anion gap = Na\u207a \u2212 (Cl\u207b + HCO\u2083\u207b). Normal = 8\u201312 mEq/L. DKA typically AG \u003e20."},{"id":62,"domain":"TAS","topic":"Shock \u0026 Fluid Resuscitation","question":"Dopamine at low-moderate doses (2\u20135 mcg/kg/min) acts primarily on which receptor?","options":["Alpha-1 receptor","Beta-1 receptor (predominantly)","Dopaminergic (D1/D2) receptors","Beta-2 receptor"],"answer":1,"explanation":"\u2705 WHY CORRECT: Dopamine dose-response: very low doses (0.5\u20132 mcg/kg/min) \u2192 dopaminergic D1/D2 (renal vasodilation). Low-moderate doses (2\u20135 mcg/kg/min) \u2192 predominantly beta-1 \u2192 increased HR and contractility. High doses (\u003e10 mcg/kg/min) \u2192 alpha-1 \u2192 vasoconstriction.\n\u274c WHY WRONG: Alpha-1 predominates at HIGH doses only. Dopaminergic at very low doses. Beta-2 causes vasodilation which is not dopamine's main clinical use.\n\u26a1 EXAM RULE: Dopamine dose-response: \u003c2 = dopaminergic (renal); 2\u201310 = beta-1 (cardiac); \u003e10 = alpha-1 (vasoconstriction). More arrhythmogenic than dobutamine.\n\ud83d\udcd0 FORMULA: Dobutamine = \u03b21 + \u03b22 (give peripherally). Noradrenaline = \u03b11 dominant. Milrinone = phosphodiesterase inhibitor = inodilator."},{"id":63,"domain":"TAS","topic":"Head Injury \u0026 Raised ICP","question":"What is the Monro-Kellie doctrine?","options":["ICP is regulated by arterial blood pressure alone","The skull is a fixed volume; an increase in one compartment must be compensated by a decrease in another","CSF production increases to compensate for brain swelling","Ventricular size is fixed after fontanelle closure"],"answer":1,"explanation":"\u2705 WHY CORRECT: Monro-Kellie doctrine: the skull (after fontanelle closure) is a rigid box containing brain + CSF + arterial blood + venous blood. Total volume is fixed. As one compartment expands, others must compensate. Once compensation is exhausted, small increases in volume \u2192 exponential rise in ICP.\n\u274c WHY WRONG: ICP is not regulated by BP alone. CSF production does not increase with swelling. Ventricular size changes with ICP.\n\u26a1 EXAM RULE: Monro-Kellie: compensated = venous blood + CSF drain. Decompensated = small volume increase \u2192 large ICP rise. Cushing's triad = bradycardia + hypertension + irregular breathing.\n\ud83d\udcd0 FORMULA: CPP = MAP \u2212 ICP. If ICP rises uncontrolled \u2192 CPP falls \u2192 ischaemia."},{"id":64,"domain":"FOP","topic":"Seizure","question":"A child develops acute ataxia and a vesicular rash. What is the MOST LIKELY cause of the ataxia?","options":["Herpes simplex encephalitis","Varicella cerebellitis (acute cerebellar ataxia post-varicella)","Guillain-Barr\u00e9 syndrome","Drug reaction"],"answer":1,"explanation":"\u2705 WHY CORRECT: Acute cerebellar ataxia following varicella (chickenpox) is the most common cause of acute ataxia in children. It is a parainfectious/post-infectious immune-mediated process. Vesicular rash identifies the varicella trigger. Usually self-limiting.\n\u274c WHY WRONG: HSV encephalitis causes fever, consciousness disturbance, seizures and temporal lobe signs \u2014 not predominantly cerebellar. GBS causes ascending weakness and areflexia. Drug reaction possible but rash pattern distinguishes.\n\u26a1 EXAM RULE: Varicella complications: cerebellitis (most common neurological complication), encephalitis (rare), pneumonia, Reye syndrome (if aspirin given).\n\ud83d\udcd0 FORMULA: Acute cerebellar ataxia: post-varicella = benign, self-limiting. ADEM: post-viral white matter inflammation = more severe."},{"id":65,"domain":"FOP","topic":"Cardiac Arrest \u0026 Resuscitation","question":"A child collapses with cardiac arrest in hypothermia. What is the minimum core temperature before pronouncing death after failed resuscitation?","options":["30\u00b0C","32\u00b0C","35\u00b0C","37\u00b0C"],"answer":1,"explanation":"\u2705 WHY CORRECT: The APLS/ERN guideline states: patients should not be pronounced dead until they have been re-warmed to at least 32\u00b0C (ideally \u003e35\u00b0C). Hypothermia is neuroprotective \u2014 children have survived with prolonged CPR in cold water.\n\u274c WHY WRONG: 30\u00b0C is the threshold for attempting defibrillation, not for declaring death. 35\u00b0C is ideal but 32\u00b0C is the minimum.\n\u26a1 EXAM RULE: Hypothermic arrest: 'Not dead until warm and dead.' Minimum rewarming to pronounce death = 32\u00b0C. Defibrillation effective once \u003e30\u00b0C.\n\ud83d\udcd0 FORMULA: Hypothermia: mild (32\u201335\u00b0C), moderate (28\u201332\u00b0C), severe (\u003c28\u00b0C). VF threshold ~28\u00b0C."}];
+const FILTER_KEYS=["all", "FOP", "TAS", "Cardiac Arrest \u0026 Resuscitation", "DKA", "Anaphylaxis", "Sepsis \u0026 Meningitis", "Croup \u0026 Stridor", "Status Epilepticus", "Shock \u0026 Fluid Resuscitation", "Burns", "Head Injury \u0026 Raised ICP", "Bronchiolitis", "Intussusception", "Poisoning \u0026 Overdose", "Neonatal Resuscitation", "Hypoglycaemia", "Drowning \u0026 Hypothermia", "SVT \u0026 Arrhythmias", "Dehydration", "Consent \u0026 Ethics in Emergency", "Acute Abdomen", "Near-Miss \u0026 Paediatric Emergencies", "Seizure"];
+const TOPIC_META=[
+{key:"Cardiac Arrest \u0026 Resuscitation",icon:"&#x2764;&#xFE0F;",fop:true,tas:true,fi:3},
+{key:"DKA",icon:"&#x1F489;",fop:true,tas:true,fi:4},
+{key:"Anaphylaxis",icon:"&#x26A0;&#xFE0F;",fop:true,tas:true,fi:5},
+{key:"Sepsis \u0026 Meningitis",icon:"&#x1F9A0;",fop:true,tas:true,fi:6},
+{key:"Croup \u0026 Stridor",icon:"&#x1F4A8;",fop:true,tas:true,fi:7},
+{key:"Status Epilepticus",icon:"&#x26A1;",fop:true,tas:true,fi:8},
+{key:"Shock \u0026 Fluid Resuscitation",icon:"&#x1F4A7;",fop:true,tas:true,fi:9},
+{key:"Burns",icon:"&#x1F525;",fop:true,tas:true,fi:10},
+{key:"Head Injury \u0026 Raised ICP",icon:"&#x1F9E0;",fop:false,tas:true,fi:11},
+{key:"Bronchiolitis",icon:"&#x1FAC1;",fop:true,tas:true,fi:12},
+{key:"Intussusception",icon:"&#x1F7E0;",fop:true,tas:false,fi:13},
+{key:"Poisoning \u0026 Overdose",icon:"&#x1F9EA;",fop:true,tas:true,fi:14},
+{key:"Neonatal Resuscitation",icon:"&#x1F476;",fop:true,tas:false,fi:15},
+{key:"Hypoglycaemia",icon:"&#x1F36D;",fop:true,tas:true,fi:16},
+{key:"Drowning \u0026 Hypothermia",icon:"&#x1F30A;",fop:false,tas:true,fi:17},
+{key:"SVT \u0026 Arrhythmias",icon:"&#x1F493;",fop:true,tas:false,fi:18},
+{key:"Dehydration",icon:"&#x1F4A6;",fop:true,tas:false,fi:19},
+{key:"Consent \u0026 Ethics in Emergency",icon:"&#x2696;&#xFE0F;",fop:true,tas:false,fi:20},
+{key:"Acute Abdomen",icon:"&#x1FAC0;",fop:true,tas:false,fi:21},
+{key:"Near-Miss \u0026 Paediatric Emergencies",icon:"&#x1F6A8;",fop:true,tas:true,fi:22},
+{key:"Seizure",icon:"&#x1F300;",fop:true,tas:false,fi:23}
+];
+
+const TOPIC_COUNTS={};
+ALL_QUESTIONS.forEach(function(q){TOPIC_COUNTS[q.topic]=(TOPIC_COUNTS[q.topic]||0)+1;});
+
+var state={
+  screen:'home',
+  filterIndex:0,
+  questions:[],
+  current:0,
+  answered:null,
+  correct:0,
+  wrong:0,
+  aiLoading:false,
+  aiResponse:null,
+  topicStats:{}
+};
+
+function getFilter(){return FILTER_KEYS[state.filterIndex];}
+
+function getFilteredQuestions(key){
+  if(key==='all')return ALL_QUESTIONS.slice();
+  if(key==='FOP'||key==='TAS')return ALL_QUESTIONS.filter(function(q){return q.domain===key;});
+  return ALL_QUESTIONS.filter(function(q){return q.topic===key;});
+}
+
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function setFilterByIndex(idx){
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  var btn=document.getElementById('fb'+idx);
+  if(btn)btn.classList.add('active');
+  startQuiz(idx);
+}
+
+function startQuiz(filterIdx){
+  state.filterIndex=filterIdx;
+  var key=FILTER_KEYS[filterIdx];
+  state.questions=shuffle(getFilteredQuestions(key));
+  state.current=0;
+  state.answered=null;
+  state.correct=0;
+  state.wrong=0;
+  state.aiResponse=null;
+  state.aiLoading=false;
+  state.topicStats={};
+  state.screen='quiz';
+  document.getElementById('progress-container').style.display='block';
+  document.getElementById('filter-bar').style.display='flex';
+  document.getElementById('header-subtitle').textContent=state.questions.length+' Questions';
+  updateProgress();
+  renderQuiz();
+  window.scrollTo(0,0);
+}
+
+function showHome(){
+  state.screen='home';
+  document.getElementById('progress-container').style.display='none';
+  document.getElementById('filter-bar').style.display='none';
+  document.getElementById('header-subtitle').textContent='MRCPCH FOP · TAS · 65 Questions';
+  renderHome();
+  window.scrollTo(0,0);
+}
+
+function updateProgress(){
+  var total=state.questions.length;
+  var done=Math.min(state.current,total);
+  var pct=total>0?(done/total)*100:0;
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-text').textContent='Question '+done+' of '+total;
+  document.getElementById('score-correct').textContent='✓ '+state.correct;
+  document.getElementById('score-wrong').textContent='✗ '+state.wrong;
+}
+
+function renderHome(){
+  var main=document.getElementById('main-content');
+  var cards=TOPIC_META.filter(function(t){return TOPIC_COUNTS[t.key];}).map(function(t){
+    var n=TOPIC_COUNTS[t.key]||0;
+    var dots=(t.fop?'<span class="dot dot-fop"></span>':'')+(t.tas?'<span class="dot dot-tas"></span>':'');
+    return '<div class="topic-card" onclick="setFilterByIndex('+t.fi+')">'
+      +'<div class="topic-card-icon">'+t.icon+'</div>'
+      +'<div class="topic-card-name">'+esc(t.key)+'</div>'
+      +'<div class="topic-card-count">'+n+' question'+(n!==1?'s':'')+'</div>'
+      +'<div class="topic-card-domain">'+dots+'</div></div>';
+  }).join('');
+
+  main.innerHTML=
+    '<div class="home-hero">'
+    +'<div class="hero-badge">MRCPCH Revision</div>'
+    +'<div class="hero-icon">&#x1F6A8;</div>'
+    +'<h2>Emergency Medicine</h2>'
+    +'<p>High-yield questions from FOP &amp; TAS papers, recall banks, ERN, BPG and Neonatal Guidelines.</p>'
+    +'<div class="hero-stats">'
+    +'<div class="hero-stat"><div class="hero-stat-n">65</div><div class="hero-stat-l">Questions</div></div>'
+    +'<div class="hero-stat"><div class="hero-stat-n">21</div><div class="hero-stat-l">Topics</div></div>'
+    +'<div class="hero-stat"><div class="hero-stat-n">FOP+TAS</div><div class="hero-stat-l">Coverage</div></div>'
+    +'</div>'
+    +'<button class="start-btn" onclick="setFilterByIndex(0)">&#9654; Start All 65 Questions</button>'
+    +'</div>'
+    +'<div class="section-label">Quick Start by Exam</div>'
+    +'<div class="domain-row">'
+    +'<button class="domain-btn fop" onclick="setFilterByIndex(1)">'
+    +'<div class="domain-btn-icon">&#128196;</div>'
+    +'<div class="domain-btn-label">FOP Only</div>'
+    +'<div class="domain-btn-sub">44 questions</div></button>'
+    +'<button class="domain-btn tas" onclick="setFilterByIndex(2)">'
+    +'<div class="domain-btn-icon">&#128300;</div>'
+    +'<div class="domain-btn-label">TAS Only</div>'
+    +'<div class="domain-btn-sub">21 questions</div></button>'
+    +'</div>'
+    +'<div class="section-label">Browse by Topic</div>'
+    +'<div class="topic-grid">'+cards+'</div>';
+}
+
+var LETTERS=['A','B','C','D'];
+
+function answerQuestion(idx){
+  if(state.answered!==null)return;
+  var q=state.questions[state.current];
+  state.answered=idx;
+  if(!state.topicStats[q.topic])state.topicStats[q.topic]={correct:0,total:0};
+  state.topicStats[q.topic].total++;
+  if(idx===q.answer){state.correct++;state.topicStats[q.topic].correct++;}
+  else state.wrong++;
+  state.aiResponse=null;
+  renderQuiz();
+  updateProgress();
+}
+
+function nextQuestion(){
+  state.current++;
+  state.answered=null;
+  state.aiResponse=null;
+  state.aiLoading=false;
+  if(state.current>=state.questions.length){
+    state.screen='finish';
+    renderFinish();
+  }else{
+    renderQuiz();
+  }
+  updateProgress();
+  window.scrollTo(0,0);
+}
+
+function renderQuiz(){
+  var main=document.getElementById('main-content');
+  var q=state.questions[state.current];
+  var answered=state.answered!==null;
+  var optHtml=q.options.map(function(opt,i){
+    var cls='';
+    if(answered){if(i===q.answer)cls='correct';else if(i===state.answered)cls='wrong';}
+    return '<button class="option-btn '+cls+'" '+(answered?'disabled':'')+' onclick="answerQuestion('+i+')">'
+      +'<span class="option-letter">'+LETTERS[i]+'</span>'
+      +'<span>'+esc(opt)+'</span></button>';
+  }).join('');
+  var expHtml='',aiHtml='',nextHtml='';
+  if(answered){
+    var lines=q.explanation.split('\n').filter(function(l){return l.trim();}).map(function(l){return '<div class="ex-line">'+esc(l)+'</div>';}).join('');
+    expHtml='<div class="explanation">'+lines+'</div>';
+    var apiKey=localStorage.getItem('mrcpch_apikey');
+    if(state.aiLoading){
+      aiHtml='<button class="ai-btn" disabled>&#129302; Thinking<span class="loading-dots"><span></span><span></span><span></span></span></button>';
+    }else if(state.aiResponse){
+      aiHtml='<div class="ai-response">&#129302; '+esc(state.aiResponse)+'</div>';
+    }else if(apiKey){
+      aiHtml='<button class="ai-btn" onclick="askAI()">&#129302; Ask AI Tutor &#8212; Explain Further</button>';
+    }else{
+      aiHtml='<button class="ai-btn" onclick="openSettings()" style="background:linear-gradient(135deg,#6B7280,#4B5563)">&#129302; Set API Key to Enable AI Tutor</button>';
+    }
+    nextHtml='<button class="next-btn" onclick="nextQuestion()">'
+      +(state.current+1<state.questions.length?'Next Question &#8594;':'See Results &#127937;')
+      +'</button>';
+  }
+  var dc=q.domain==='FOP'?'badge-fop':'badge-tas';
+  main.innerHTML=
+    '<button class="back-btn" onclick="showHome()">&#8592; Home</button>'
+    +'<div class="q-card">'
+    +'<div class="q-meta"><span class="badge '+dc+'">'+q.domain+'</span>'
+    +'<span class="badge badge-topic">'+esc(q.topic)+'</span>'
+    +'<span class="q-number">'+(state.current+1)+'/'+state.questions.length+'</span></div>'
+    +'<div class="q-text">'+esc(q.question)+'</div>'
+    +'<div class="options">'+optHtml+'</div>'
+    +expHtml+aiHtml+nextHtml+'</div>';
+}
+
+function renderFinish(){
+  var main=document.getElementById('main-content');
+  var total=state.questions.length;
+  var pct=total>0?Math.round((state.correct/total)*100):0;
+  var grade=pct>=80?'Excellent Work!':pct>=60?'Good Pass':pct>=40?'Keep Revising':'More Practice Needed';
+  var emoji=pct>=80?'&#127942;':pct>=60?'&#128077;':'&#128218;';
+  var topicHtml=Object.keys(state.topicStats).sort(function(a,b){return state.topicStats[b].total-state.topicStats[a].total;}).map(function(topic){
+    var s=state.topicStats[topic];
+    var pt=Math.round((s.correct/s.total)*100);
+    var color=pt>=80?'#15803D':pt>=60?'#D97706':'#B91C1C';
+    return '<div class="topic-row"><span class="topic-name">'+esc(topic)+'</span>'
+      +'<div class="topic-bar-bg"><div class="topic-bar-fill" style="width:'+pt+'%;background:'+color+'"></div></div>'
+      +'<span class="topic-count">'+s.correct+'/'+s.total+'</span></div>';
+  }).join('');
+  main.innerHTML='<div class="finish-card">'
+    +'<div class="finish-icon">'+emoji+'</div>'
+    +'<h2>'+grade+'</h2>'
+    +'<div class="score-big">'+pct+'%</div>'
+    +'<div class="score-sub">'+state.correct+' correct out of '+total+' questions</div>'
+    +'<div class="stat-row">'
+    +'<div class="stat-box green"><div class="stat-n">'+state.correct+'</div><div class="stat-label">Correct</div></div>'
+    +'<div class="stat-box red"><div class="stat-n">'+state.wrong+'</div><div class="stat-label">Wrong</div></div>'
+    +'<div class="stat-box blue"><div class="stat-n">'+total+'</div><div class="stat-label">Total</div></div>'
+    +'</div>'
+    +'<div class="finish-actions">'
+    +'<button class="restart-btn" onclick="setFilterByIndex(state.filterIndex)">&#128260; Retry Same Set</button>'
+    +'<button class="home-btn" onclick="showHome()">&#8592; Back to Home</button>'
+    +'</div>'
+    +(topicHtml?'<div class="topic-breakdown"><h3>Topic Performance</h3>'+topicHtml+'</div>':'')
+    +'</div>';
+}
+
+function openSettings(){
+  document.getElementById('api-key-input').value=localStorage.getItem('mrcpch_apikey')||'';
+  var m=localStorage.getItem('mrcpch_gemini_model')||'';
+  document.getElementById('model-input').value=m;
+  document.getElementById('model-info').textContent=m?'Current model: '+m:'Model will be auto-detected when you save.';
+  document.getElementById('settings-modal').style.display='flex';
+}
+function closeSettings(){document.getElementById('settings-modal').style.display='none';}
+function saveSettings(){
+  var key=document.getElementById('api-key-input').value.trim();
+  var manual=document.getElementById('model-input').value.trim();
+  if(!key){alert('Please enter an API key.');return;}
+  localStorage.setItem('mrcpch_apikey',key);
+  document.getElementById('model-info').textContent='Detecting model...';
+  if(manual){
+    localStorage.setItem('mrcpch_gemini_model',manual);
+    document.getElementById('model-info').textContent='Model set: '+manual;
+    setTimeout(closeSettings,800);
+    return;
+  }
+  fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+key)
+    .then(function(r){return r.json();})
+    .then(function(data){
+      var models=(data.models||[]).map(function(m){return m.name.replace('models/','');});
+      var preferred=['gemini-2.5-flash','gemini-2.0-flash','gemini-1.5-flash','gemini-1.5-pro','gemini-1.0-pro','gemini-pro'];
+      var chosen=null;
+      for(var i=0;i<preferred.length;i++){
+        var p=preferred[i];
+        var parts=p.split('-').slice(0,3).join('-');
+        if(models.find(function(m){return m.startsWith(parts);})){chosen=p;break;}
+      }
+      if(!chosen&&models.length>0)chosen=models[0];
+      if(chosen){localStorage.setItem('mrcpch_gemini_model',chosen);document.getElementById('model-info').textContent='Model detected: '+chosen;}
+      else document.getElementById('model-info').textContent='Could not detect model. Check your API key.';
+      setTimeout(closeSettings,1400);
+    })
+    .catch(function(e){document.getElementById('model-info').textContent='Error: '+e.message;setTimeout(closeSettings,1400);});
+}
+
+function askAI(){
+  var apiKey=localStorage.getItem('mrcpch_apikey');
+  if(!apiKey){openSettings();return;}
+  var q=state.questions[state.current];
+  var wasCorrect=state.answered===q.answer;
+  state.aiLoading=true;state.aiResponse=null;renderQuiz();
+  var model=localStorage.getItem('mrcpch_gemini_model')||'gemini-2.5-flash';
+  var prompt='You are an expert MRCPCH paediatric emergency medicine tutor.\n\nQuestion: '+q.question+'\nOptions: '+q.options.map(function(o,i){return LETTERS[i]+') '+o;}).join(' | ')+'\nCandidate answered: '+q.options[state.answered]+(wasCorrect?' (CORRECT)':' (INCORRECT)')+'\nCorrect answer: '+q.options[q.answer]+'\n\nExplanation: '+q.explanation+'\n\nProvide a deeper clinical explanation in 3-4 sentences: (1) key pathophysiology or mechanism, (2) exam memory aid, (3) one related fact that may be tested. Be concise and exam-focused.';
+  var body=JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:500,temperature:0.4}});
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+apiKey,{method:'POST',headers:{'Content-Type':'application/json'},body:body})
+    .then(function(r){return r.json();})
+    .then(function(data){
+      state.aiResponse=(data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts)
+        ?data.candidates[0].content.parts[0].text
+        :(data.error?'Error: '+data.error.message:'No response. Check API key.');
+      state.aiLoading=false;renderQuiz();
+    })
+    .catch(function(e){state.aiResponse='Network error: '+e.message;state.aiLoading=false;renderQuiz();});
+}
+
+if('serviceWorker' in navigator){
+  var sw="self.addEventListener('install',function(e){self.skipWaiting();});self.addEventListener('activate',function(e){clients.claim();});self.addEventListener('fetch',function(e){if(e.request.method!=='GET')return;e.respondWith(caches.open('em-v3').then(function(c){return c.match(e.request).then(function(r){return r||fetch(e.request).then(function(res){if(res.ok)c.put(e.request,res.clone());return res;});});}));});";
+  try{navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'})));}catch(e){}
+}
+var ICON_B64="PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjM2IiBmaWxsPSIjQjkxQzFDIi8+PHJlY3QgeD0iNzYiIHk9IjQwIiB3aWR0aD0iNDAiIGhlaWdodD0iNzIiIHJ4PSI2IiBmaWxsPSJ3aGl0ZSIvPjxyZWN0IHg9Ijc2IiB5PSIxMjgiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IndoaXRlIi8+PC9zdmc+";
+document.getElementById('manifest-placeholder').setAttribute('href',
+  URL.createObjectURL(new Blob([JSON.stringify({name:'Emergency Medicine - MRCPCH',short_name:'EM Quiz',start_url:'.',display:'standalone',theme_color:'#B91C1C',background_color:'#F4F4F5',icons:[{src:'data:image/svg+xml;base64,'+ICON_B64,sizes:'192x192',type:'image/svg+xml'}]})],{type:'application/json'}))
+);
+showHome();
+
+</script>
+</body>
+</html>
